@@ -43,6 +43,8 @@ export interface AdminCtx {
   user: AuthUser | null;
   signOut: () => void;
   openStaffTour: () => void;
+  // Login screen → the public volunteer signup form (opened straight on the form).
+  openSignup: () => void;
   setView: Setter<View>;
   clearEdit: () => void;
   t: Strings;

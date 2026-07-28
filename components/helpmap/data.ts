@@ -302,7 +302,7 @@ export interface Strings {
   f_name: string; f_city: string; f_parish: string; f_lat: string; f_lng: string; f_status: string; f_center: string;
   hasPhoto: string; yes: string; no: string; savedC: string; savedP: string; deleted: string; records: string;
   login: string; loginTitle: string; email: string; password: string; signIn: string; signOut: string;
-  loginError: string; loginHint: string; adminLocalNote: string; loggedInAs: string;
+  loginError: string; loginNoAccount: string; adminLocalNote: string; loggedInAs: string;
   forgotPass: string; recoverHint: string; sendLink: string; recoverSent: string; backToLogin: string;
   f_contact: string; f_minor: string; queuedOffline: string; pendingSync: string; synced: string; reqNameLoc: string;
   igCopied: string; noteMinors: string;
@@ -429,7 +429,7 @@ export const T: Record<Lang, Strings> = {
     yes: "Sí", no: "No", savedC: "Centro guardado", savedP: "Persona guardada", deleted: "Eliminado", records: "registros",
     login: "Ingresar", loginTitle: "Acceso de administración", email: "Correo", password: "Contraseña",
     signIn: "Iniciar sesión", signOut: "Cerrar sesión", loginError: "Credenciales inválidas.",
-    loginHint: "Sólo personal autorizado. Acceso protegido por Supabase Auth.",
+    loginNoAccount: "¿No tienes cuenta?",
     forgotPass: "¿Olvidaste tu contraseña?",
     recoverHint: "Escribe tu correo y te enviaremos un enlace para crear una contraseña nueva.",
     sendLink: "Enviar enlace",
@@ -782,7 +782,7 @@ export const T: Record<Lang, Strings> = {
     savedC: "Center saved", savedP: "Person saved", deleted: "Deleted", records: "records",
     login: "Sign in", loginTitle: "Admin access", email: "Email", password: "Password", signIn: "Sign in",
     signOut: "Sign out", loginError: "Invalid credentials.",
-    loginHint: "Authorized staff only. Protected by Supabase Auth.",
+    loginNoAccount: "No account yet?",
     forgotPass: "Forgot your password?",
     recoverHint: "Enter your email and we'll send you a link to set a new password.",
     sendLink: "Send link",
@@ -1135,7 +1135,7 @@ export const T: Record<Lang, Strings> = {
     yes: "Sim", no: "Não", savedC: "Centro salvo", savedP: "Pessoa salva", deleted: "Excluído", records: "registros",
     login: "Entrar", loginTitle: "Acesso de administração", email: "E-mail", password: "Senha",
     signIn: "Entrar", signOut: "Sair", loginError: "Credenciais inválidas.",
-    loginHint: "Somente pessoal autorizado. Acesso protegido por Supabase Auth.",
+    loginNoAccount: "Ainda não tem conta?",
     forgotPass: "Esqueceu sua senha?",
     recoverHint: "Digite seu e-mail e enviaremos um link para criar uma nova senha.",
     sendLink: "Enviar link",

@@ -38,7 +38,8 @@ import {
   whatsappUrl,
   type ShareFormat,
 } from "./share";
-import Tour from "./Tour";
+import GuidedTour from "./GuidedTour";
+import { PUBLIC_STEPS, STAFF_STEPS, type TourCtl } from "./tourSteps";
 import "./helpmap.css";
 
 import { ICON, TYPE_ICON, FLAG_ICON } from "./icons";
@@ -77,6 +78,16 @@ import type {
   AuthUser,
   HelpMapProps,
 } from "./types";
+
+// Picks the record the guided tour opens as its "how to read a ficha" example. Prefers a
+// verified one — that's the record whose green ✓ the step explains — and picks at random
+// so replaying the tour doesn't parade the same person. Module-level on purpose: a random
+// draw is impure and belongs outside the render scope.
+function pickSampleRecord(patients: PatientPublic[]): PatientPublic | null {
+  const verified = patients.filter((p) => p.verified);
+  const pool = verified.length ? verified : patients;
+  return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+}
 
 export default function HelpMap({ accent, mapLabels = true, showReport = true }: HelpMapProps) {
   const [lang, setLang] = useState<Lang>("es");
@@ -430,117 +441,6 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
     }
   };
 
-  // ---- Staff onboarding tour (shown once per session; reopenable from the panel) --
-  // Fires once a staff session is resolved, once per BROWSER SESSION (sessionStorage):
-  // shown when they start using the app, never repeated that session; reappears on a
-  // fresh session so volunteers get up to date again next time they sit down.
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if ((isAdmin || isVolunteer) && !tourOpen && !sessionStorage.getItem(STAFF_TOUR_KEY)) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setStaffTourOpen(true);
-    }
-  }, [isAdmin, isVolunteer, tourOpen]);
-  const closeStaffTour = () => {
-    setStaffTourOpen(false);
-    try {
-      sessionStorage.setItem(STAFF_TOUR_KEY, "1");
-    } catch {
-      /* storage unavailable — non-fatal */
-    }
-  };
-  const openStaffTour = () => setStaffTourOpen(true); // manual reopen from the panel
-
-  // ---- Offline intake queue: flush on load and whenever connection returns --
-  useEffect(() => {
-    let cancelled = false;
-    const sync = async () => {
-      const r = await flushQueue();
-      if (cancelled) return;
-      setPending(queueCount());
-      if (r.sent > 0) showToast(t.synced);
-    };
-    if (typeof navigator === "undefined" || navigator.onLine) sync();
-    window.addEventListener("online", sync);
-    return () => {
-      cancelled = true;
-      window.removeEventListener("online", sync);
-    };
-  }, [showToast, t.synced]);
-
-
-  const onMarker = useCallback(
-    (id: string) => {
-      // Tapping a center pin opens its list (CLAUDE.md UX request).
-      const next = locationSel === id ? null : id;
-      setLocationSel(next);
-      showSheet(true);
-      if (next && mapRef.current) {
-        const l = locById[id];
-        if (l) mapRef.current.panTo([l.lat, l.lng], { animate: false });
-      }
-    },
-    [locationSel, locById, mapRef, showSheet],
-  );
-  useEffect(() => {
-    onMarkerRef.current = onMarker;
-  }, [onMarker]);
-
-  // Leaving the center form ends map-pick mode (avoids a stuck crosshair / hidden panel).
-  useEffect(() => {
-    if (editType !== "center" && pickingOnMap) setPickingOnMap(false);
-  }, [editType, pickingOnMap]);
-
-  // ---- Derived list ------------------------------------------------------
-  const list = useMemo(
-    () => patients.filter((p) => tsMatch(p) && (!locationSel || p.location_id === locationSel)),
-    [patients, tsMatch, locationSel],
-  );
-
-  // Freshness of the list AS A WHOLE, not just per-card: the most recent updated_at among
-  // the visible people. Per-record "hace X" (DetailView) hides how stale the rest of a
-  // hospital's list might be — this surfaces one number for the whole selection.
-  const listFreshest = useMemo(() => {
-    if (list.length === 0) return null;
-    return list.reduce((max, p) => (p.updated_at > max ? p.updated_at : max), list[0].updated_at);
-  }, [list]);
-
-  // The status filter (Ingresado/Alta/Fallecido) is hospital-specific and now lives in
-  // the list header, shown only when a hospital center is selected. Reset it to "all"
-  // whenever the active center isn't a hospital, so a lingering status filter doesn't
-  // silently filter the map counts + list while its control is hidden.
-  useEffect(() => {
-    const isHosp = locationSel ? locById[locationSel]?.type === "hospital" : false;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (!isHosp) setStatus((s) => (s === "all" ? s : "all"));
-  }, [locationSel, locById]);
-
-  const flyTo = (l: Location | undefined, zoom = 14) => {
-    const map = mapRef.current;
-    if (!map || !l) return;
-    const marker = markersRef.current[l.location_id];
-    const cluster = clusterRef.current?.[l.type];
-    // If the target pin is collapsed inside its type's cluster, expand it first so the
-    // user actually sees the center they picked (from "Ver en el mapa" / center dropdown).
-    if (marker && cluster?.zoomToShowLayer) {
-      cluster.zoomToShowLayer(marker, () => {
-        map.setView([l.lat, l.lng], Math.max(map.getZoom(), zoom), { animate: false });
-      });
-    } else {
-      map.setView([l.lat, l.lng], zoom, { animate: false });
-    }
-  };
-
-  const openDetail = (p: PatientPublic) => {
-    setSelId(p.id);
-    setView("detail");
-    setFocusId(p.location_id);
-    setSheetOpen(false); // fold the list so the map (panned below) is visible
-    flyTo(locById[p.location_id], 15);
-  };
-
-  const selP = patients.find((p) => p.id === selId) || null;
-  const selLoc = selP ? locById[selP.location_id] : null;
 
   // ---- Contribute photo/info to THIS record (public → moderation queue) -------
   // Form state lives in ContributeView; opening just switches the view (fresh on mount).
@@ -1727,6 +1627,151 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
     { key: "FALLECIDO", label: SM.FALLECIDO[lang], dotCls: "cdot-dec" },
   ];
 
+  // Handles the interactive tour uses to put the app in the state where the control
+  // it wants to highlight is actually on screen (open the sheet, open the "+" menu).
+  // All of these are existing actions — the tour drives the real UI, nothing is faked.
+  // ---- Staff onboarding tour (shown once per session; reopenable from the panel) --
+  // Fires once a staff session is resolved, once per BROWSER SESSION (sessionStorage):
+  // shown when they start using the app, never repeated that session; reappears on a
+  // fresh session so volunteers get up to date again next time they sit down.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if ((isAdmin || isVolunteer) && !tourOpen && !sessionStorage.getItem(STAFF_TOUR_KEY)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setStaffTourOpen(true);
+    }
+  }, [isAdmin, isVolunteer, tourOpen]);
+  const closeStaffTour = () => {
+    setStaffTourOpen(false);
+    try {
+      sessionStorage.setItem(STAFF_TOUR_KEY, "1");
+    } catch {
+      /* storage unavailable — non-fatal */
+    }
+  };
+  const openStaffTour = () => setStaffTourOpen(true); // manual reopen from the panel
+
+  // ---- Offline intake queue: flush on load and whenever connection returns --
+  useEffect(() => {
+    let cancelled = false;
+    const sync = async () => {
+      const r = await flushQueue();
+      if (cancelled) return;
+      setPending(queueCount());
+      if (r.sent > 0) showToast(t.synced);
+    };
+    if (typeof navigator === "undefined" || navigator.onLine) sync();
+    window.addEventListener("online", sync);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("online", sync);
+    };
+  }, [showToast, t.synced]);
+
+
+  const onMarker = useCallback(
+    (id: string) => {
+      // Tapping a center pin opens its list (CLAUDE.md UX request).
+      const next = locationSel === id ? null : id;
+      setLocationSel(next);
+      showSheet(true);
+      if (next && mapRef.current) {
+        const l = locById[id];
+        if (l) mapRef.current.panTo([l.lat, l.lng], { animate: false });
+      }
+    },
+    [locationSel, locById, mapRef, showSheet],
+  );
+  useEffect(() => {
+    onMarkerRef.current = onMarker;
+  }, [onMarker]);
+
+  // Leaving the center form ends map-pick mode (avoids a stuck crosshair / hidden panel).
+  useEffect(() => {
+    if (editType !== "center" && pickingOnMap) setPickingOnMap(false);
+  }, [editType, pickingOnMap]);
+
+  // ---- Derived list ------------------------------------------------------
+  const list = useMemo(
+    () => patients.filter((p) => tsMatch(p) && (!locationSel || p.location_id === locationSel)),
+    [patients, tsMatch, locationSel],
+  );
+
+  // Freshness of the list AS A WHOLE, not just per-card: the most recent updated_at among
+  // the visible people. Per-record "hace X" (DetailView) hides how stale the rest of a
+  // hospital's list might be — this surfaces one number for the whole selection.
+  const listFreshest = useMemo(() => {
+    if (list.length === 0) return null;
+    return list.reduce((max, p) => (p.updated_at > max ? p.updated_at : max), list[0].updated_at);
+  }, [list]);
+
+  // The status filter (Ingresado/Alta/Fallecido) is hospital-specific and now lives in
+  // the list header, shown only when a hospital center is selected. Reset it to "all"
+  // whenever the active center isn't a hospital, so a lingering status filter doesn't
+  // silently filter the map counts + list while its control is hidden.
+  useEffect(() => {
+    const isHosp = locationSel ? locById[locationSel]?.type === "hospital" : false;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (!isHosp) setStatus((s) => (s === "all" ? s : "all"));
+  }, [locationSel, locById]);
+
+  const flyTo = (l: Location | undefined, zoom = 14) => {
+    const map = mapRef.current;
+    if (!map || !l) return;
+    const marker = markersRef.current[l.location_id];
+    const cluster = clusterRef.current?.[l.type];
+    // If the target pin is collapsed inside its type's cluster, expand it first so the
+    // user actually sees the center they picked (from "Ver en el mapa" / center dropdown).
+    if (marker && cluster?.zoomToShowLayer) {
+      cluster.zoomToShowLayer(marker, () => {
+        map.setView([l.lat, l.lng], Math.max(map.getZoom(), zoom), { animate: false });
+      });
+    } else {
+      map.setView([l.lat, l.lng], zoom, { animate: false });
+    }
+  };
+
+  const openDetail = (p: PatientPublic) => {
+    setSelId(p.id);
+    setView("detail");
+    setFocusId(p.location_id);
+    setSheetOpen(false); // fold the list so the map (panned below) is visible
+    flyTo(locById[p.location_id], 15);
+  };
+
+  const selP = patients.find((p) => p.id === selId) || null;
+  const selLoc = selP ? locById[selP.location_id] : null;
+
+  // Handles the interactive tour uses to put the app in the state where the control it
+  // wants to highlight is actually on screen (open the sheet, open the "+" menu, open a
+  // sample ficha). All of these are existing actions — the tour drives the real UI,
+  // nothing is mocked. Plain object: GuidedTour keeps it in a ref and only calls it from
+  // event handlers, so a fresh identity per render costs nothing.
+  const tourCtl: TourCtl = {
+    closeViews: () => setView(null),
+    showSheet,
+    setFabOpen,
+    clearCenter: () => setLocationSel(null),
+    // Opens a REAL record so the "how to read a ficha" step shows the thing itself.
+    // Nothing loaded yet (offline first run) → nothing opens and the step self-skips.
+    openSample: () => {
+      const sample = pickSampleRecord(patients);
+      if (sample) openDetail(sample);
+    },
+    openDonate: () => setView("donate"),
+    openVolunteer: () => setView("volunteer"),
+    // --- staff tour ---
+    openAdmin: () => setView("admin"),
+    switchTab,
+    // Same idea as openSample, but on the staff side: opens a real person's edit card so
+    // the Verificado switch is taught where it lives. No records → the step self-skips.
+    editSample: () => {
+      const sample = pickSampleRecord(patients);
+      if (sample) editPerson(sample);
+    },
+    clearEdit,
+  };
+
   const rootStyle = accent ? ({ ["--accent"]: accent } as React.CSSProperties) : undefined;
 
   const selStateLoc = locationSel ? locById[locationSel] : null;
@@ -1788,6 +1833,7 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
             {(isAdmin || isVolunteer) && (
               <button
                 className="gear gear-badged"
+                data-tour="staffgear"
                 onClick={() => {
                   setView("admin");
                   switchTab("novedades"); // land on the activity feed
@@ -1808,20 +1854,37 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
                 )}
               </button>
             )}
-            <button className="gear" onClick={() => openContact("contact")} aria-label={t.contact}>
+            <button className="gear" data-tour="contact" onClick={() => openContact("contact")} aria-label={t.contact}>
               {ICON.mail}
             </button>
-            <button className="gear" onClick={() => setView("volunteer")} aria-label={t.volunteer}>
+            <button className="gear" data-tour="volunteer" onClick={() => setView("volunteer")} aria-label={t.volunteer}>
               {ICON.volunteer}
             </button>
-            <button className="donate-btn" onClick={() => setView("donate")} aria-label={t.donate}>
+            <button className="donate-btn" data-tour="donate" onClick={() => setView("donate")} aria-label={t.donate}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z" />
               </svg>
               <span className="donate-label">{t.donate}</span>
             </button>
+            {/* Staff sign-in. Before this existed the ONLY way into the login form was a
+                link buried in the tour — a volunteer had to replay a tutorial to sign in.
+                Hidden once a session exists (the staff menu takes its place). */}
+            {!user && (
+              <button
+                className="gear"
+                onClick={() => {
+                  setView("admin");
+                  clearEdit();
+                }}
+                aria-label={t.signIn}
+                title={t.signIn}
+              >
+                {ICON.lock}
+              </button>
+            )}
             <button
               className="gear"
+              data-tour="help"
               onClick={() => setTourOpen(true)}
               aria-label={{ es: "Cómo funciona", en: "How it works", pt: "Como funciona" }[lang]}
             >
@@ -1831,7 +1894,7 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
                 <path d="M12 17.5h.01" />
               </svg>
             </button>
-            <div className="langwrap">
+            <div className="langwrap" data-tour="lang">
               <button
                 className={"langbtn " + (langOpen ? "langbtn-open" : "")}
                 onClick={() => setLangOpen((o) => !o)}
@@ -1875,7 +1938,7 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
           </div>
         </div>
 
-        <div className="searchbar">
+        <div className="searchbar" data-tour="search">
           <svg className="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3-3" />
@@ -1896,7 +1959,7 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
           )}
         </div>
 
-        <div className="frow2">
+        <div className="frow2" data-tour="filters">
           <StatePicker t={t} states={statesAvailable} value={stateF} onPick={pickState} />
           <CenterPicker
             t={t}
@@ -1912,7 +1975,7 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
             types present in the loaded locations — a new type appears automatically.
             Multi-select toggles: no "Todos" chip; none active = all types shown. */}
         {typesAvailable.length > 1 && (
-          <div className="chips">
+          <div className="chips" data-tour="types">
             {typesAvailable.map((ty) => (
               <button
                 key={ty}
@@ -1958,7 +2021,7 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
       )}
 
       {!view && (
-        <div className="locatectl">
+        <div className="locatectl" data-tour="locate">
           <button
             className={"locatebtn" + (locating ? " locatebtn-busy" : "")}
             onClick={locateMe}
@@ -1971,7 +2034,7 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
       )}
 
       {!view && (
-        <div className={"heatctl " + (showHeat ? "heatctl-on" : "")}>
+        <div className={"heatctl " + (showHeat ? "heatctl-on" : "")} data-tour="damage">
           {showHeat && (
             <div className="heatleg">
               <span className="heatleg-title">{t.feltIntensity}</span>
@@ -1995,7 +2058,7 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
       )}
 
       {(showReport ?? true) && !view && (
-        <div className="fabwrap">
+        <div className="fabwrap" data-tour="fab">
           {fabOpen && (
             <>
               {/* Tap-away backdrop closes the menu. */}
@@ -2052,7 +2115,11 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
           {sheetMin ? ICON.foldUp : ICON.foldDown}
         </button>
         {/* Tapping the strip while folded restores it — one obvious way back. */}
-        <button className="handle" onClick={() => (sheetMin ? setSheetMin(false) : setSheetOpen((s) => !s))}>
+        <button
+          className="handle"
+          data-tour="sheet"
+          onClick={() => (sheetMin ? setSheetMin(false) : setSheetOpen((s) => !s))}
+        >
           <span className="hbar"></span>
           <div className="hrow2">
             <span className="hcount">
@@ -2094,7 +2161,7 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
           {/* Rescued-people network: people pulled out alive but not yet at a center,
               so they have no map pin. Surfaced here as a list entry (CLAUDE.md §14). */}
           {rescatados.length > 0 && (
-            <button className="rescbar" onClick={() => setView("rescued")}>
+            <button className="rescbar" data-tour="rescbar" onClick={() => setView("rescued")}>
               <span className="resc-ic">{ICON.rescue}</span>
               <span className="resc-txt">
                 <b>{rescatados.length}</b> {t.rescuedOpen}
@@ -2105,7 +2172,7 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
           {/* Shelter needs entry bar: surfaces "N refugios necesitan ayuda" so needs are
               visible without hunting pins, and prompts people to collaborate (user focus). */}
           {!locationSel && needyCount > 0 && (
-            <button className="refbar" onClick={() => setView("refugios")}>
+            <button className="refbar" data-tour="refbar" onClick={() => setView("refugios")}>
               <span className="refbar-ic">{ICON.volunteer}</span>
               <span className="refbar-txt">{t.refNeedBar.replace("{n}", String(needyCount))}</span>
               <span className="refbar-cta">{ICON.chevR}</span>
@@ -2468,6 +2535,10 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
         <AdminProvider
           value={{
             pickingOnMap, setPickingOnMap, user, signOut, openStaffTour, setView, clearEdit, t, lang,
+            openSignup: () => {
+              setVolAutoForm(true); // land on the form itself, not the intro panel
+              setView("volunteer");
+            },
             recoverMode, setRecoverMode, sendRecovery, recoverSent, setRecoverSent,
             loginEmail, setLoginEmail, loginBusy, loginErr, setLoginErr, signIn, loginPass, setLoginPass,
             editType, adminTab, switchTab, isAdmin, isVolunteer,
@@ -2521,30 +2592,18 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
         </div>
       )}
 
-      <Tour
-        open={tourOpen}
-        lang={lang}
-        onClose={closeTour}
-        onVolunteer={() => {
-          closeTour();
-          setView("volunteer");
-        }}
-        onDonate={() => {
-          closeTour();
-          setView("donate");
-        }}
-        onLogin={
-          !user
-            ? () => {
-                closeTour();
-                setView("admin");
-                clearEdit();
-              }
-            : undefined
-        }
-      />
+      {/* Public tour: an interactive walkthrough that spotlights the REAL controls
+          (data-tour anchors above) and can drive the app to reveal them. */}
+      {tourOpen && (
+        <GuidedTour steps={PUBLIC_STEPS} lang={lang} ctl={tourCtl} onClose={closeTour} />
+      )}
 
-      <Tour open={staffTourOpen} lang={lang} onClose={closeStaffTour} variant="staff" />
+      {/* Staff onboarding: same interactive engine, its own deck. It drives the real
+          panel (opens it, switches tabs, opens a person's edit card) and closes it again
+          at the end — the tour opened it, not the volunteer. */}
+      {staffTourOpen && (
+        <GuidedTour steps={STAFF_STEPS} lang={lang} ctl={tourCtl} onClose={closeStaffTour} />
+      )}
     </div>
   );
 }

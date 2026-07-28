@@ -58,7 +58,7 @@ export const AUDIT_LABEL: Record<string, { es: string; en: string; pt: string }>
 
 export const CACHE_KEY = "helpmap:data:v5";
 // Bump the version when tour content changes so returning users see it once more.
-export const TOUR_KEY = "helpmap:tour:v2";
+export const TOUR_KEY = "helpmap:tour:v3";
 // Staff onboarding tour — stored in sessionStorage so it shows once per browser session
 // (reappears next session so volunteers get up to date again).
 export const STAFF_TOUR_KEY = "helpmap:staff-tour";

@@ -13,7 +13,7 @@ import { timeAgo, localeOf } from "./helpers";
 
 export default function AdminPanel() {
   const {
-    pickingOnMap, setPickingOnMap, user, signOut, openStaffTour, setView, clearEdit, t, lang,
+    pickingOnMap, setPickingOnMap, user, signOut, openStaffTour, openSignup, setView, clearEdit, t, lang,
     recoverMode, setRecoverMode, sendRecovery, recoverSent, setRecoverSent,
     loginEmail, setLoginEmail, loginBusy, loginErr, setLoginErr, signIn, loginPass, setLoginPass,
     editType, adminTab, switchTab, isAdmin, isVolunteer,
@@ -140,12 +140,14 @@ export default function AdminPanel() {
                       {t.forgotPass}
                     </button>
                   </form>
-                  <div className="loginhint">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <rect x="4" y="11" width="16" height="9" rx="2" />
-                      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-                    </svg>
-                    {t.loginHint}
+                  {/* Someone who lands here without an account (a nurse handed the link by
+                      a colleague) would otherwise hit a wall: the form only accepts
+                      accounts an admin already created. Send them to the signup instead. */}
+                  <div className="loginsignup">
+                    <span>{t.loginNoAccount}</span>
+                    <button type="button" className="linkbtn" onClick={openSignup}>
+                      {t.volSignupTitle}
+                    </button>
                   </div>
                 </>
               )}
@@ -153,9 +155,12 @@ export default function AdminPanel() {
           ) : (
             <>
               {!editType && (
-                <div className="admtabs">
+                <div className="admtabs" data-tour="admtabs">
                   <button
                     className={"atab " + (adminTab === "novedades" ? "atab-on" : "")}
+                    data-tour="tab-novedades"
+                    title={t.tabNews}
+                    aria-label={t.tabNews}
                     onClick={() => {
                       switchTab("novedades");
                       loadAudit();
@@ -163,64 +168,84 @@ export default function AdminPanel() {
                       if (isAdmin) loadVolRequests();
                     }}
                   >
-                    {t.tabNews}
+                    <span className="atab-ic">{ICON.bell}</span>
                     {contribs.length + volReqs.length + reports.length > 0 && (
                       <span className="atab-badge">{contribs.length + volReqs.length + reports.length}</span>
                     )}
                   </button>
                   <button
                     className={"atab " + (adminTab === "centros" ? "atab-on" : "")}
+                    data-tour="tab-centros"
+                    title={t.tabCenters}
+                    aria-label={t.tabCenters}
                     onClick={() => switchTab("centros")}
                   >
-                    {t.tabCenters}
+                    <span className="atab-ic">{ICON.hospital}</span>
                   </button>
                   <button
                     className={"atab " + (adminTab === "personas" ? "atab-on" : "")}
+                    data-tour="tab-personas"
+                    title={t.tabPeople}
+                    aria-label={t.tabPeople}
                     onClick={() => switchTab("personas")}
                   >
-                    {t.tabPeople}
+                    <span className="atab-ic">{ICON.users}</span>
                   </button>
                   <button
                     className={"atab " + (adminTab === "listas" ? "atab-on" : "")}
+                    data-tour="tab-listas"
+                    title={t.tabLists}
+                    aria-label={t.tabLists}
                     onClick={() => switchTab("listas")}
                   >
-                    {t.tabLists}
+                    <span className="atab-ic">{ICON.upload}</span>
                   </button>
                   <button
                     className={"atab " + (adminTab === "rescatados" ? "atab-on" : "")}
+                    data-tour="tab-rescatados"
+                    title={t.tabRescued}
+                    aria-label={t.tabRescued}
                     onClick={() => {
                       switchTab("rescatados");
                       loadRescAdmin();
                     }}
                   >
-                    {t.tabRescued}
+                    <span className="atab-ic">{ICON.rescue}</span>
                   </button>
                   <button
                     className={"atab " + (adminTab === "reportes" ? "atab-on" : "")}
+                    data-tour="tab-reportes"
+                    title={t.tabReports}
+                    aria-label={t.tabReports}
                     onClick={() => {
                       switchTab("reportes");
                       loadReports();
                     }}
                   >
-                    {t.tabReports}
+                    <span className="atab-ic">{ICON.search}</span>
                     {reports.length > 0 && <span className="atab-badge">{reports.length}</span>}
                   </button>
                   <button
                     className={"atab " + (adminTab === "donaciones" ? "atab-on" : "")}
+                    title={t.tabDonations}
+                    aria-label={t.tabDonations}
                     onClick={() => switchTab("donaciones")}
                   >
-                    {t.tabDonations}
+                    <span className="atab-ic">{ICON.heart}</span>
                   </button>
                   {isAdmin && (
                     <button
                       className={"atab " + (adminTab === "voluntarios" ? "atab-on" : "")}
+                      data-tour="tab-voluntarios"
+                      title={t.tabVolunteers}
+                      aria-label={t.tabVolunteers}
                       onClick={() => {
                         switchTab("voluntarios");
                         loadVolunteers();
                         loadVolRequests();
                       }}
                     >
-                      {t.tabVolunteers}
+                      <span className="atab-ic">{ICON.volunteer}</span>
                     </button>
                   )}
                 </div>
@@ -423,7 +448,12 @@ export default function AdminPanel() {
                         </div>
                         <div className="aacts">
                           {nAportes > 0 && (
-                            <span className="abadge" style={{ background: "#fde68a", color: "#92400e" }} title={t.tabContribs}>
+                            <span
+                              className="abadge"
+                              style={{ background: "#fde68a", color: "#92400e" }}
+                              title={t.tabContribs}
+                              data-tour="aportes"
+                            >
                               {nAportes} ⬆
                             </span>
                           )}
@@ -1062,7 +1092,7 @@ export default function AdminPanel() {
                         publicly once the record is verified. Open to all staff (admin OR
                         volunteer) — volunteers are trusted and their access is revocable. */}
                     {(isAdmin || isVolunteer) && (
-                      <div className="fld">
+                      <div className="fld" data-tour="verified">
                         <span className="flabel">{t.verified}</span>
                         <div className="seg">
                           <button className={"segb " + (!draft?.verified ? "segb-on" : "")} onClick={setDV("verified", false)}>

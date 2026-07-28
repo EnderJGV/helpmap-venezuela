@@ -280,11 +280,20 @@ body{margin:0;background:#fff}
 .switch-on .switch-knob{left:22px}
 /* Tabs scroll horizontally so all of them stay reachable (admin has 5: Centros,
    Personas, Subir listas, Donaciones, Voluntarios) without wrapping or clipping. */
-.admtabs{display:flex;gap:8px;padding:13px 16px 4px;flex:0 0 auto;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.admtabs{display:flex;gap:6px;padding:16px 16px 6px;flex:0 0 auto;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .admtabs::-webkit-scrollbar{display:none}
-.atab{flex:0 0 auto;white-space:nowrap;padding:11px 15px;border:1px solid var(--line);background:#fff;border-radius:11px;font-size:0.8125rem;font-weight:600;color:var(--mut);cursor:pointer}
+/* Icon-only tabs: eight glyphs that share the panel width so the row never scrolls
+   and never reflows when you switch. The label lives in title/aria-label only —
+   an expanding active label made the row jump and left an empty black pill. */
+.atab{flex:1 1 0;min-width:0;max-width:46px;height:38px;position:relative;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--line);background:#fff;border-radius:11px;color:var(--mut);cursor:pointer}
+/* :not(.atab-on) matters — a bare .atab:hover (0,2,0) outranks .atab-on (0,1,0), so
+   parking the cursor on the tab you just clicked painted its icon ink-on-black. */
+.atab:not(.atab-on):hover{color:var(--ink);border-color:#d9dce1}
+.atab:focus-visible{outline:2px solid var(--adm);outline-offset:2px}
+.atab-ic{display:flex;align-items:center;justify-content:center}
+.atab-ic svg{width:19px;height:19px;display:block}
 .atab-on{background:var(--accent);color:#fff;border-color:var(--accent)}
-.atab-badge{display:inline-block;margin-left:6px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#e8452c;color:#fff;font-size:0.6563rem;font-weight:800;line-height:16px;text-align:center}
+.atab-badge{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#e8452c;color:#fff;font-size:0.6563rem;font-weight:800;line-height:16px;text-align:center}
 .atab-on .atab-badge{background:#fff;color:var(--accent)}
 
 /* Activity feed ("Novedades") */
@@ -364,8 +373,10 @@ body{margin:0;background:#fff}
 .staff-guide svg{width:18px;height:18px}
 .staff-guide:hover{color:var(--ink)}
 .loginwrap{padding:22px 16px;display:flex;flex-direction:column;gap:15px}
-.loginhint{font-size:0.7188rem;color:var(--mut);line-height:1.5;display:flex;gap:9px}
-.loginhint svg{width:16px;height:16px;flex:0 0 auto;margin-top:1px}
+/* "¿No tienes cuenta? → Regístrate": the way out of the login form for someone who
+   doesn't have an account yet (the form alone would be a dead end for them). */
+.loginsignup{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:0.8125rem;color:var(--mut)}
+.loginsignup .linkbtn{padding:0;font-weight:700;color:var(--ink)}
 .lerr{color:var(--danger);font-size:0.7813rem;font-weight:600}
 .linkbtn{background:none;border:none;padding:0;margin-top:4px;font:inherit;font-size:0.7813rem;font-weight:600;color:var(--ink);cursor:pointer;text-align:center;width:100%}
 .recintro{font-size:0.7813rem;color:var(--mut);line-height:1.5;margin:0}
@@ -677,3 +688,49 @@ textarea.finput{resize:vertical;min-height:96px;font-family:inherit;line-height:
 @media (max-width:767px){
   .sheetmin .fabwrap{bottom:calc(84px + env(safe-area-inset-bottom))}
 }
+
+/* --- Guided tour (interactive spotlight) ----------------------------------
+   Sits above everything (the confirm modal is 1001). The dim is drawn by the
+   ring's huge spread box-shadow — one element, rounded cutout for free — while
+   four transparent blockers absorb taps everywhere EXCEPT the highlighted
+   control, which stays live so the user can actually try it.
+--------------------------------------------------------------------------- */
+.gt-root{position:fixed;inset:0;z-index:1200;pointer-events:none}
+.gt-block{position:fixed;background:transparent;pointer-events:auto}
+.gt-block-all{inset:0;background:rgba(11,14,19,.62)}
+.gt-ring{position:fixed;border-radius:14px;pointer-events:none;box-shadow:0 0 0 3px rgba(255,255,255,.96),0 0 0 9999px rgba(11,14,19,.62);transition:top .22s ease,left .22s ease,width .22s ease,height .22s ease;opacity:0}
+.gt-ring-in{opacity:1;animation:gt-pulse 2.4s ease-in-out infinite}
+@keyframes gt-pulse{0%,100%{box-shadow:0 0 0 3px rgba(255,255,255,.96),0 0 0 9999px rgba(11,14,19,.62)}50%{box-shadow:0 0 0 6px rgba(255,255,255,.5),0 0 0 9999px rgba(11,14,19,.62)}}
+@media(prefers-reduced-motion:reduce){.gt-ring-in{animation:none}.gt-ring{transition:none}}
+
+.gt-card{position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:460px;max-height:min(78dvh,560px);overflow:hidden;pointer-events:auto;background:#fff;border-radius:20px;padding:16px 18px 14px;box-shadow:0 12px 44px rgba(16,20,28,.34);display:flex;flex-direction:column;gap:9px;animation:fadein .18s ease}
+/* Only the copy scrolls; head/progress/actions keep their size so the Next button
+   is always reachable on a short phone (a long step used to push it off-screen). */
+.gt-card>.gt-progress,.gt-card>.gt-head,.gt-card>.gt-actions,.gt-card>.gt-links{flex:0 0 auto}
+.gt-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:9px;-webkit-overflow-scrolling:touch}
+.gt-card-bottom{bottom:calc(14px + env(safe-area-inset-bottom))}
+.gt-card-top{top:calc(14px + env(safe-area-inset-top))}
+.gt-progress{height:3px;border-radius:2px;background:var(--soft2);overflow:hidden;flex:0 0 auto}
+.gt-progress-fill{display:block;height:100%;background:var(--accent);border-radius:2px;transition:width .25s ease}
+.gt-head{display:flex;align-items:center;gap:8px}
+.gt-eyebrow{font-size:0.6875rem;letter-spacing:1px;font-weight:700;color:var(--mut);text-transform:uppercase}
+.gt-count{margin-left:auto;font-size:0.6875rem;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums}
+.gt-x{display:flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:none;border-radius:9px;background:transparent;color:var(--mut);cursor:pointer}
+.gt-x:hover{background:var(--soft);color:var(--ink)}
+.gt-x svg{width:16px;height:16px}
+.gt-title{font-size:1.1875rem;font-weight:800;letter-spacing:-.3px;color:var(--ink);margin:0;line-height:1.2}
+.gt-body{font-size:0.875rem;line-height:1.5;color:#454a53;margin:0}
+.gt-bullets{margin:2px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.gt-bullets li{font-size:0.8125rem;line-height:1.45;color:#454a53}
+.gt-hint{display:flex;align-items:center;gap:7px;font-size:0.8125rem;font-weight:600;color:#1c8a4e;background:rgba(28,138,78,.08);border-radius:10px;padding:8px 10px}
+.gt-hint svg{width:16px;height:16px;flex:0 0 auto}
+.gt-cta{width:100%;margin-top:4px;padding:13px;background:#1c8a4e;color:#fff;border:none;border-radius:12px;font-size:0.9063rem;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 6px 18px rgba(28,138,78,.28)}
+.gt-actions{display:flex;gap:10px;align-items:center;margin-top:2px}
+.gt-skip{background:none;border:none;color:var(--mut);font-size:0.8125rem;font-weight:600;cursor:pointer;padding:13px 6px;font-family:inherit}
+.gt-back{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 18px;font-size:0.875rem;font-weight:600;color:var(--ink);cursor:pointer;font-family:inherit}
+.gt-next{flex:1;background:var(--accent);color:#fff;border:none;border-radius:12px;padding:13px;font-size:0.9063rem;font-weight:700;cursor:pointer;font-family:inherit}
+.gt-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.gt-link{flex:1;min-width:140px;text-align:center;background:none;border:1px solid var(--line);border-radius:11px;padding:10px;font-size:0.7813rem;font-weight:600;color:var(--mut);cursor:pointer;font-family:inherit;text-decoration:none}
+.gt-link:hover{color:var(--ink);border-color:var(--ink)}
+/* Desktop: the app is a side panel + map, so keep the card off the far edges. */
+@media(min-width:768px){.gt-card{max-width:420px;max-height:70dvh}}

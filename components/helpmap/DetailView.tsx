@@ -64,7 +64,7 @@ export function DetailView({
         {/* Prominent "last updated" — in an emergency people need to see how fresh the
             record is FIRST (multiple transfers happen; §14). Relative time big, exact
             datetime beneath. */}
-        <div className="dupdated-hero">
+        <div className="dupdated-hero" data-tour="ficha">
           <span className="duh-label">{t.updatedTitle}</span>
           <span className="duh-time">{timeAgo(patient.updated_at, lang)}</span>
           <span className="duh-date">
