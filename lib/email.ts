@@ -242,6 +242,83 @@ export async function sendReportEmail(opts: {
   }
 }
 
+// Human labels for the `perfil` select in the signup form (kept local so this
+// server-only module doesn't pull in the client constants module).
+const PERFIL_LABEL: Record<string, string> = {
+  medico: "Médico/a",
+  enfermero: "Enfermero/a",
+  salud: "Personal de salud",
+  rescate: "Rescatista / Protección Civil",
+  otro: "Otro",
+};
+
+// New volunteer application ("Postularme como voluntario") → team inbox.
+// The app already queues the request in `volunteer_requests` (the Voluntarios tab +
+// the gear badge), but nobody watches the dashboard around the clock: an application
+// sitting unseen means a doctor who offered to help never gets access. So the queue
+// row is mirrored to the team inbox.
+//
+// SECURITY: this only ever goes to the fixed team address (CONTACT_TO/SMTP_USER) —
+// never to a caller-supplied address. Echoing user input back to an address they
+// typed is the phishing-relay vector that killed the contact auto-ack (see above).
+// reply-to is the applicant so the team can answer directly; all fields are
+// sanitized by the route and escaped again here.
+export async function sendVolunteerApplicationEmail(opts: {
+  nombre: string;
+  email: string;
+  perfil?: string | null;
+  fuentes?: string | null;
+  telefono?: string | null;
+}): Promise<boolean> {
+  const tx = getTransport();
+  if (!tx) return false;
+  const to = process.env.CONTACT_TO || USER;
+  const site = SITE_DEFAULT;
+  const name = cleanName(opts.nombre) || "Sin nombre";
+  const perfil = opts.perfil ? PERFIL_LABEL[opts.perfil] || opts.perfil : null;
+  const row = (label: string, value: string) =>
+    `<p style="margin:0 0 4px;font-size:14px"><b style="color:#555">${label}:</b> ${escapeHtml(value)}</p>`;
+  const html = emailShell({
+    preheader: `Nueva postulación de voluntariado: ${name}`,
+    body: `
+    <h2 style="margin:0 0 10px;font-size:19px">Nueva postulación de voluntariado</h2>
+    ${row("Nombre", name)}
+    ${row("Correo", opts.email)}
+    ${perfil ? row("Perfil", perfil) : ""}
+    ${opts.telefono ? row("Teléfono", opts.telefono) : ""}
+    ${
+      opts.fuentes
+        ? `<div style="margin-top:10px">
+      <div style="font-size:13px;color:#555;margin-bottom:4px"><b>Fuentes / por qué quiere colaborar</b></div>
+      <div style="white-space:pre-wrap;font-size:14px;line-height:1.5;background:#f7f8f9;border:1px solid #ebecef;border-radius:10px;padding:12px 14px">${escapeHtml(
+        opts.fuentes,
+      )}</div>
+    </div>`
+        : ""
+    }
+    <p style="color:#555;font-size:14px;line-height:1.5;margin-top:14px">
+      La cuenta ya existe pero <b>no tiene ningún acceso</b> hasta que un admin la apruebe
+      en la pestaña <b>Voluntarios</b> del panel. Al aprobar se le envía el manual por correo.
+    </p>
+    <a href="${site}" style="display:inline-block;background:#1c2233;color:#fff;text-decoration:none;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;margin-top:6px">
+      Abrir el panel
+    </a>`,
+  });
+  try {
+    await tx.sendMail({
+      from: FROM,
+      to,
+      replyTo: opts.email,
+      subject: `[Voluntariado] Nueva postulación · ${name}`,
+      html,
+    });
+    return true;
+  } catch (e) {
+    console.error("[email] volunteer application send failed:", e);
+    return false;
+  }
+}
+
 // Onboarding email for a volunteer who just got access. Two shapes, one template:
 //   - approved  → they signed up and set their OWN password (the main path today);
 //                 we must NOT invent or echo a password.

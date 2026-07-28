@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { clientIp, rateLimit } from "@/lib/rateLimit";
 import { cleanName, cleanText } from "@/lib/sanitize";
+import { sendVolunteerApplicationEmail } from "@/lib/email";
 
 // Public volunteer self-signup. The applicant chooses their OWN password here; we create a
 // pre-confirmed auth user with NO role (so the account exists but has zero access — is_staff()
@@ -102,5 +103,17 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "insert_failed", detail: insErr.message }, { status: 502 });
   }
 
-  return NextResponse.json({ ok: true });
+  // Notify the team by mail. The dashboard badge alone isn't enough — nobody watches the
+  // panel all day, so an application could sit unseen for hours. Best-effort: the request
+  // is already safely queued, so a mail failure must NEVER fail the signup. Awaited (not
+  // fire-and-forget) because on serverless the function is frozen once we respond.
+  let emailed = false;
+  try {
+    emailed = await sendVolunteerApplicationEmail({ nombre, email, perfil, fuentes, telefono });
+    if (!emailed) console.warn("[volunteers/apply] team notification not sent (SMTP unconfigured or failed)");
+  } catch (e) {
+    console.error("[volunteers/apply] team notification error:", e);
+  }
+
+  return NextResponse.json({ ok: true, emailed });
 }
