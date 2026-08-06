@@ -218,7 +218,9 @@ this repository's MIT License:
 - All user-facing copy and documentation in Spanish, English and Portuguese
   (`components/helpmap/docs-content.ts` and the `/docs` routes).
 - The database schema, row-level-security policies and audit triggers.
-- The n8n automation workflow definitions.
+
+The project's n8n automation workflows are also original works of the team, but they are
+operational configuration and are **not** part of this repository.
 
 ---
 
