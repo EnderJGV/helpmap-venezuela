@@ -9,6 +9,9 @@ export interface DocBlock {
   label?: LS;
   text?: LS;
   bullets?: LS[];
+  // Optional outbound link(s) rendered as chips under the block (repo, profiles).
+  link?: { href: string; label: LS };
+  links?: { href: string; label: LS }[];
 }
 
 export interface DocSection {
@@ -597,6 +600,23 @@ export const DOCS: DocPage[] = [
           },
         ],
       },
+      {
+        heading: { es: "Puedes comprobarlo: el código es abierto", en: "You can check it: the code is open" },
+        blocks: [
+          {
+            text: {
+              es: "Nada de esto tienes que creerlo por nuestra palabra. El código de HelpMap es público y está bajo licencia MIT, así que cualquiera puede revisar cómo se guardan los datos, qué se muestra y qué nunca sale al público.",
+              en: "You don't have to take our word for any of this. HelpMap's code is public and released under the MIT licence, so anyone can review how data is stored, what is displayed and what never reaches the public.",
+            },
+          },
+          {
+            link: {
+              href: "https://github.com/GiorgyArmani/helpmap-venezuela",
+              label: { es: "Ver el código en GitHub", en: "View the code on GitHub" },
+            },
+          },
+        ],
+      },
     ],
   },
 
@@ -987,7 +1007,7 @@ export const DOCS: DocPage[] = [
             bullets: [
               { es: "Subvenciones y financiamiento institucional (fondos de impacto social, tecnología cívica y respuesta a desastres).", en: "Grants and institutional funding (social-impact, civic-tech and disaster-response funds)." },
               { es: "Alianzas de responsabilidad social con el sector privado (patrocinio, aporte en especie, campañas conjuntas).", en: "Corporate social-responsibility partnerships (sponsorship, in-kind support, joint campaigns)." },
-              { es: "Marco de código abierto replicable: desplegable en cualquier crisis o país, lo que abre financiamiento internacional.", en: "A replicable open-source framework: deployable in any crisis or country, which opens international funding." },
+              { es: "Marco de código abierto replicable (licencia MIT): desplegable en cualquier crisis o país, lo que abre financiamiento internacional.", en: "A replicable open-source framework (MIT licence): deployable in any crisis or country, which opens international funding." },
             ],
           },
         ],
@@ -1048,6 +1068,23 @@ export const DOCS: DocPage[] = [
         ],
       },
       {
+        heading: { es: "Código abierto · licencia MIT", en: "Open source · MIT licence" },
+        blocks: [
+          {
+            text: {
+              es: "Todo el código de HelpMap es público y está publicado bajo licencia MIT, una de las más permisivas que existen: cualquiera puede leerlo, auditarlo, copiarlo, modificarlo y desplegarlo —incluso para su propia organización— sin pedirnos permiso ni pagar nada. Lo hacemos así por dos razones: una herramienta que maneja datos sensibles debe poder ser auditada por cualquiera, y en la próxima emergencia nadie debería empezar desde cero.",
+              en: "All of HelpMap's code is public and released under the MIT licence, one of the most permissive there is: anyone can read it, audit it, copy it, modify it and deploy it —including for their own organization— without asking us or paying anything. We do it this way for two reasons: a tool that handles sensitive data should be auditable by anyone, and in the next emergency nobody should have to start from scratch.",
+            },
+          },
+          {
+            link: {
+              href: "https://github.com/GiorgyArmani/helpmap-venezuela",
+              label: { es: "Ver el código en GitHub", en: "View the code on GitHub" },
+            },
+          },
+        ],
+      },
+      {
         heading: { es: "Súmate como aliado o voluntario", en: "Join as an ally or volunteer" },
         blocks: [
           {
@@ -1087,8 +1124,8 @@ export const DOCS: DocPage[] = [
         blocks: [
           {
             text: {
-              es: "Una plataforma abierta para localizar personas y ayuda en emergencias. Está en línea en helpmapvzla.net desde la respuesta al terremoto de junio de 2026, y ayuda a ubicar a personas ingresadas en hospitales o en refugios —y a encontrar refugios y centros de acopio— en Caracas (Distrito Capital), La Guaira, Miranda y estados ampliados. Es de código abierto y sin fines de lucro.",
-              en: "An open platform to locate people and help in emergencies. It's live at helpmapvzla.net since the response to the June 2026 earthquake, helping locate people admitted to hospitals or sheltered —and find shelters and donation centres— in Caracas (Distrito Capital), La Guaira, Miranda and expanded states. It's open-source and non-profit.",
+              es: "Una plataforma abierta para localizar personas y ayuda en emergencias. Está en línea en helpmapvzla.net desde la respuesta al terremoto de junio de 2026, y ayuda a ubicar a personas ingresadas en hospitales o en refugios —y a encontrar refugios y centros de acopio— en Caracas (Distrito Capital), La Guaira, Miranda y estados ampliados. Es de código abierto (licencia MIT) y sin fines de lucro.",
+              en: "An open platform to locate people and help in emergencies. It's live at helpmapvzla.net since the response to the June 2026 earthquake, helping locate people admitted to hospitals or sheltered —and find shelters and donation centres— in Caracas (Distrito Capital), La Guaira, Miranda and expanded states. It's open-source (MIT licence) and non-profit.",
             },
           },
         ],
@@ -1101,6 +1138,43 @@ export const DOCS: DocPage[] = [
               es: "Un equipo de tres desarrolladores voluntarios (Mérida, Venezuela) —Tropical Sadness x Imágenes Nacionales— junto a una red de personal de salud, rescate y voluntariado civil. Es un esfuerzo ciudadano, sin fines de lucro.",
               en: "A team of three volunteer developers (Mérida, Venezuela) —Tropical Sadness x Imágenes Nacionales— together with a network of health, rescue and civic-volunteer staff. It's a non-profit citizen effort.",
             },
+          },
+        ],
+      },
+      {
+        heading: { es: "Propiedad y autoría", en: "Ownership & authorship" },
+        blocks: [
+          {
+            text: {
+              es: "HelpMap VE fue creado y es propiedad de Jorge Luis Márquez Monsalve y Fernando Virgilio Marquina Benítez, autores y responsables de la solución digital. No existe una organización formal detrás: es un proyecto ciudadano sin fines de lucro, operado por sus autores junto a la red de voluntarios de Tropical Sadness x Imágenes Nacionales. El aviso de copyright de la licencia MIT del repositorio público los identifica como titulares.",
+              en: "HelpMap VE was created by and is owned by Jorge Luis Márquez Monsalve and Fernando Virgilio Marquina Benítez, the authors and parties responsible for the digital solution. There is no formal organization behind it: it is a non-profit citizen project, run by its authors together with the Tropical Sadness x Imágenes Nacionales volunteer network. The copyright notice in the public repository's MIT licence identifies them as the rights holders.",
+            },
+          },
+          {
+            bullets: [
+              { es: "Jorge Luis Márquez Monsalve — liderazgo técnico: infraestructura, modelo de datos, desarrollo full-stack y seguridad.", en: "Jorge Luis Márquez Monsalve — technical lead: infrastructure, data model, full-stack development and security." },
+              { es: "Fernando Virgilio Marquina Benítez — coordinación del proyecto: arquitectura de datos y automatización.", en: "Fernando Virgilio Marquina Benítez — project coordination: data architecture and automation." },
+            ],
+          },
+          {
+            links: [
+              {
+                href: "https://www.linkedin.com/in/jorge-luis-marquez-monsalve-9748a7135/",
+                label: { es: "LinkedIn · Jorge Luis Márquez Monsalve", en: "LinkedIn · Jorge Luis Márquez Monsalve" },
+              },
+              {
+                href: "https://www.linkedin.com/in/fernando-virgilio-marquina-benítez09996660/",
+                label: { es: "LinkedIn · Fernando Virgilio Marquina Benítez", en: "LinkedIn · Fernando Virgilio Marquina Benítez" },
+              },
+              {
+                href: "https://github.com/nandoando",
+                label: { es: "GitHub · Fernando Marquina", en: "GitHub · Fernando Marquina" },
+              },
+              {
+                href: "https://github.com/GiorgyArmani/helpmap-venezuela/blob/master/LICENSE",
+                label: { es: "Licencia y aviso de copyright (MIT)", en: "Licence & copyright notice (MIT)" },
+              },
+            ],
           },
         ],
       },
@@ -1146,12 +1220,30 @@ export const DOCS: DocPage[] = [
         ],
       },
       {
+        heading: { es: "Código abierto · licencia MIT", en: "Open source · MIT licence" },
+        blocks: [
+          {
+            text: {
+              es: "El código de la plataforma es público y está publicado bajo licencia MIT: puede leerse, auditarse, reutilizarse y desplegarse libremente, también por otras organizaciones y en otros países. Es parte del compromiso de transparencia: una herramienta que maneja datos sensibles debe poder ser revisada por cualquiera.",
+              en: "The platform's code is public and released under the MIT licence: it can be read, audited, reused and deployed freely, including by other organizations and in other countries. It's part of our transparency commitment: a tool that handles sensitive data should be reviewable by anyone.",
+            },
+          },
+          {
+            link: {
+              href: "https://github.com/GiorgyArmani/helpmap-venezuela",
+              label: { es: "Ver el código en GitHub", en: "View the code on GitHub" },
+            },
+          },
+        ],
+      },
+      {
         heading: { es: "Cómo citar o colaborar", en: "How to cite or collaborate" },
         blocks: [
           {
             bullets: [
               { es: "Sitio: helpmapvzla.net · Instagram: @helpmapvzla", en: "Site: helpmapvzla.net · Instagram: @helpmapvzla" },
               { es: "Contacto: info@helpmapvzla.net", en: "Contact: info@helpmapvzla.net" },
+              { es: "Código: github.com/GiorgyArmani/helpmap-venezuela (licencia MIT).", en: "Code: github.com/GiorgyArmani/helpmap-venezuela (MIT licence)." },
             ],
           },
         ],
