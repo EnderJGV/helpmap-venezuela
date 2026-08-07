@@ -143,7 +143,7 @@ function toAttachment(dataUrl: string, i: number) {
 // Goes to the team inbox; reply-to is the user's email (if valid) so the team can
 // reply directly. Returns false if SMTP isn't configured.
 export async function sendContactEmail(opts: {
-  kind?: "volunteer" | "donation";
+  kind?: "volunteer" | "donation" | "iniciativa";
   name?: string;
   replyTo?: string;
   message: string;
@@ -154,7 +154,15 @@ export async function sendContactEmail(opts: {
   if (!tx) return false;
   const to = process.env.CONTACT_TO || USER;
   const kindLabel =
-    opts.kind === "volunteer" ? "Voluntariado" : opts.kind === "donation" ? "Donaciones" : "Contacto";
+    opts.kind === "volunteer"
+      ? "Voluntariado"
+      : opts.kind === "donation"
+        ? "Donaciones"
+        : // The "registra tu iniciativa" campaign (/inicio) — tagged so the team can
+          // filter a wave of submissions out of the general inbox.
+          opts.kind === "iniciativa"
+          ? "Iniciativa"
+          : "Contacto";
   const safeName = cleanName(opts.name) || "Anónimo";
   const replyTo = opts.replyTo && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(opts.replyTo) ? opts.replyTo : undefined;
   const html = emailShell({

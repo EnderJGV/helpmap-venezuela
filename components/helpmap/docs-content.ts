@@ -420,9 +420,9 @@ export const DOCS: DocPage[] = [
         blocks: [
           {
             text: {
-              es: "Si encuentras a alguien que ya está en la lista y puedes agregar algo —una foto, o saber dónde lo viste— usa \"Aportar foto / info\" dentro de su ficha. Sirve sobre todo para ponerle cara a un registro que solo tiene nombre, que es lo que más ayuda a que alguien lo reconozca.",
-              en: "If you find someone already on the list and can add something — a photo, or where you saw them — use \"Contribute photo / info\" inside their record. It's mostly for putting a face to a record that only has a name, which is what most helps someone recognise them.",
-              pt: "Se você encontrar alguém que já está na lista e puder acrescentar algo —uma foto, ou saber onde a viu— use \"Contribuir com foto / info\" dentro da ficha. Serve sobretudo para dar um rosto a um registro que só tem nome, que é o que mais ajuda alguém a reconhecê-la.",
+              es: "Si encuentras a alguien que ya está en la lista y puedes agregar algo, como una foto o saber dónde lo viste, usa \"Aportar foto / info\" dentro de su ficha. Sirve sobre todo para ponerle cara a un registro que solo tiene nombre, que es lo que más ayuda a que alguien lo reconozca.",
+              en: "If you find someone already on the list and can add something, like a photo or where you saw them, use \"Contribute photo / info\" inside their record. It's mostly for putting a face to a record that only has a name, which is what most helps someone recognise them.",
+              pt: "Se você encontrar alguém que já está na lista e puder acrescentar algo, como uma foto ou saber onde a viu, use \"Contribuir com foto / info\" dentro da ficha. Serve sobretudo para dar um rosto a um registro que só tem nome, que é o que mais ajuda alguém a reconhecê-la.",
             },
           },
           {
@@ -506,7 +506,7 @@ export const DOCS: DocPage[] = [
             text: {
               es: "Arriba a la derecha puedes cambiar entre español, inglés y portugués. Ten en cuenta que la app vuelve al español cada vez que la recargas: si la usas en otro idioma, tendrás que elegirlo de nuevo.",
               en: "At the top right you can switch between Spanish, English and Portuguese. Note that the app returns to Spanish every time you reload it: if you use another language you'll need to pick it again.",
-              pt: "No canto superior direito você pode alternar entre espanhol, inglês e português. Atenção: o app volta ao espanhol toda vez que você o recarrega — se você o usa em outro idioma, terá de escolhê-lo de novo.",
+              pt: "No canto superior direito você pode alternar entre espanhol, inglês e português. Atenção: o app volta ao espanhol toda vez que você o recarrega. Se você o usa em outro idioma, terá de escolhê-lo de novo.",
             },
           },
         ],
@@ -564,7 +564,7 @@ export const DOCS: DocPage[] = [
             text: {
               es: "Prueba con otra imagen. Si la ficha es de un menor de edad, la app no acepta fotos y eso es intencional.",
               en: "Try another image. If the record belongs to a minor, the app doesn't accept photos and that is intentional.",
-              pt: "Tente outra imagem. Se a ficha for de um menor de idade, o app não aceita fotos — e isso é intencional.",
+              pt: "Tente outra imagem. Se a ficha for de um menor de idade, o app não aceita fotos, e isso é intencional.",
             },
           },
           {
@@ -740,7 +740,7 @@ export const DOCS: DocPage[] = [
             label: { es: "a) Personas localizadas en centros de salud, refugios o rescatadas", en: "a) People located at health centres, shelters, or rescued", pt: "a) Pessoas localizadas em centros de saúde, abrigos ou resgatadas" },
             text: {
               es: "Publicamos apellidos, nombres, cédula (solo personas adultas), edad, sexo, ubicación, estatus y, únicamente en personas adultas con registro verificado, una fotografía. La finalidad es una sola: que una familia pueda encontrar a un familiar durante una emergencia.",
-              en: "We publish surnames, names, national ID (adults only), age, sex, location, status and — only for adults with a verified record — a photograph. There is one purpose: enabling a family to find a relative during an emergency.",
+              en: "We publish surnames, names, national ID (adults only), age, sex, location, status and, only for adults with a verified record, a photograph. There is one purpose: enabling a family to find a relative during an emergency.",
               pt: "Publicamos sobrenomes, nomes, documento (apenas pessoas adultas), idade, sexo, localização, status e, unicamente em pessoas adultas com registro verificado, uma fotografia. A finalidade é uma só: que uma família possa encontrar um familiar durante uma emergência.",
             },
           },
@@ -860,14 +860,14 @@ export const DOCS: DocPage[] = [
           },
           {
             bullets: [
-              { es: "Supabase — base de datos y almacenamiento de imágenes.", en: "Supabase — database and image storage.", pt: "Supabase — banco de dados e armazenamento de imagens." },
-              { es: "Vercel — alojamiento de la aplicación y analítica web sin cookies.", en: "Vercel — application hosting and cookieless web analytics.", pt: "Vercel — hospedagem do aplicativo e analítica web sem cookies." },
-              { es: "Google Sheets y n8n — recepción, limpieza y deduplicación de los datos antes de su verificación.", en: "Google Sheets and n8n — intake, cleanup and deduplication of data before verification.", pt: "Google Sheets e n8n — recepção, limpeza e deduplicação dos dados antes da verificação." },
-              { es: "Telegram — canal de recepción de listados desde el terreno.", en: "Telegram — intake channel for lists from the field.", pt: "Telegram — canal de recepção de listas do terreno." },
-              { es: "Servidor de correo propio en mail.helpmapvzla.net — envío de correos del equipo.", en: "Our own mail server at mail.helpmapvzla.net — team email delivery.", pt: "Servidor de e-mail próprio em mail.helpmapvzla.net — envio de e-mails da equipe." },
-              { es: "OpenStreetMap y Nominatim — mapas base y geolocalización de direcciones. Al cargar el mapa, tu navegador solicita las imágenes directamente a sus servidores.", en: "OpenStreetMap and Nominatim — base maps and address geocoding. When the map loads, your browser requests the tiles directly from their servers.", pt: "OpenStreetMap e Nominatim — mapas base e geolocalização de endereços. Ao carregar o mapa, seu navegador solicita as imagens diretamente aos servidores deles." },
-              { es: "USGS — datos sísmicos públicos de la capa de daños. No enviamos datos personales.", en: "USGS — public seismic data for the damage layer. We send no personal data.", pt: "USGS — dados sísmicos públicos da camada de danos. Não enviamos dados pessoais." },
-              { es: "AcopioVE — intercambio de información sobre refugios y puntos de acopio, bajo licencia CC BY 4.0. Son datos de lugares, no de personas.", en: "AcopioVE — exchange of information about shelters and donation points, under a CC BY 4.0 licence. This is data about places, not people.", pt: "AcopioVE — troca de informação sobre abrigos e pontos de coleta, sob licença CC BY 4.0. São dados de lugares, não de pessoas." },
+              { es: "Supabase: base de datos y almacenamiento de imágenes.", en: "Supabase: database and image storage.", pt: "Supabase: banco de dados e armazenamento de imagens." },
+              { es: "Vercel: alojamiento de la aplicación y analítica web sin cookies.", en: "Vercel: application hosting and cookieless web analytics.", pt: "Vercel: hospedagem do aplicativo e analítica web sem cookies." },
+              { es: "Google Sheets y n8n: recepción, limpieza y deduplicación de los datos antes de su verificación.", en: "Google Sheets and n8n: intake, cleanup and deduplication of data before verification.", pt: "Google Sheets e n8n: recepção, limpeza e deduplicação dos dados antes da verificação." },
+              { es: "Telegram: canal de recepción de listados desde el terreno.", en: "Telegram: intake channel for lists from the field.", pt: "Telegram: canal de recepção de listas do terreno." },
+              { es: "Servidor de correo propio en mail.helpmapvzla.net: envío de correos del equipo.", en: "Our own mail server at mail.helpmapvzla.net: team email delivery.", pt: "Servidor de e-mail próprio em mail.helpmapvzla.net: envio de e-mails da equipe." },
+              { es: "OpenStreetMap y Nominatim: mapas base y geolocalización de direcciones. Al cargar el mapa, tu navegador solicita las imágenes directamente a sus servidores.", en: "OpenStreetMap and Nominatim: base maps and address geocoding. When the map loads, your browser requests the tiles directly from their servers.", pt: "OpenStreetMap e Nominatim: mapas base e geolocalização de endereços. Ao carregar o mapa, seu navegador solicita as imagens diretamente aos servidores deles." },
+              { es: "USGS: datos sísmicos públicos de la capa de daños. No enviamos datos personales.", en: "USGS: public seismic data for the damage layer. We send no personal data.", pt: "USGS: dados sísmicos públicos da camada de danos. Não enviamos dados pessoais." },
+              { es: "AcopioVE: intercambio de información sobre refugios y puntos de acopio, bajo licencia CC BY 4.0. Son datos de lugares, no de personas.", en: "AcopioVE: exchange of information about shelters and donation points, under a CC BY 4.0 licence. This is data about places, not people.", pt: "AcopioVE: troca de informação sobre abrigos e pontos de coleta, sob licença CC BY 4.0. São dados de lugares, não de pessoas." },
             ],
           },
           {
@@ -896,16 +896,16 @@ export const DOCS: DocPage[] = [
         blocks: [
           {
             text: {
-              es: "Puedes pedirnos acceder a los datos que tengamos sobre ti, corregirlos, retirarlos del mapa u oponerte a su publicación. Escríbenos a info@helpmapvzla.net indicando el nombre que aparece publicado y qué necesitas. La solicitud más frecuente —«quiero que borren a mi familiar del mapa»— la atendemos sin pedir explicaciones ni justificación.",
-              en: "You can ask us to access the data we hold about you, correct it, remove it from the map or object to its publication. Write to info@helpmapvzla.net stating the published name and what you need. The most common request — \"please take my relative off the map\" — is honoured without asking for reasons or justification.",
-              pt: "Você pode nos pedir acesso aos dados que temos sobre você, corrigi-los, retirá-los do mapa ou se opor à sua publicação. Escreva para info@helpmapvzla.net indicando o nome publicado e o que você precisa. A solicitação mais frequente — «quero que apaguem meu familiar do mapa» — é atendida sem pedir explicações nem justificativa.",
+              es: "Puedes pedirnos acceder a los datos que tengamos sobre ti, corregirlos, retirarlos del mapa u oponerte a su publicación. Escríbenos a info@helpmapvzla.net indicando el nombre que aparece publicado y qué necesitas. La solicitud más frecuente, «quiero que borren a mi familiar del mapa», la atendemos sin pedir explicaciones ni justificación.",
+              en: "You can ask us to access the data we hold about you, correct it, remove it from the map or object to its publication. Write to info@helpmapvzla.net stating the published name and what you need. The most common request, \"please take my relative off the map\", is honoured without asking for reasons or justification.",
+              pt: "Você pode nos pedir acesso aos dados que temos sobre você, corrigi-los, retirá-los do mapa ou se opor à sua publicação. Escreva para info@helpmapvzla.net indicando o nome publicado e o que você precisa. A solicitação mais frequente, «quero que apaguem meu familiar do mapa», é atendida sem pedir explicações nem justificativa.",
             },
           },
           {
             label: { es: "Cómo tramitamos la solicitud", en: "How we handle the request", pt: "Como tramitamos a solicitação" },
             bullets: [
-              { es: "Verificamos de forma razonable que quien escribe es la persona titular o un familiar directo. No pedimos documentos por correo: contrastamos datos que solo esa persona o su familia conocerían. Es un equilibrio deliberado, porque exigir identificación formal en plena emergencia bloquearía a quien más lo necesita.", en: "We reasonably verify that the requester is the data subject or a direct relative. We do not ask for documents by email: we cross-check details only that person or their family would know. This is a deliberate balance — demanding formal ID in the middle of an emergency would block the people who need it most.", pt: "Verificamos de forma razoável que quem escreve é a pessoa titular ou um familiar direto. Não pedimos documentos por e-mail: conferimos dados que só essa pessoa ou sua família conheceriam. É um equilíbrio deliberado, porque exigir identificação formal em plena emergência bloquearia quem mais precisa." },
-              { es: "Respondemos en un plazo objetivo de 72 horas y ejecutamos el retiro tan pronto lo confirmamos. Somos un equipo de voluntarios: si tardamos más, insiste, no te estamos ignorando.", en: "We aim to respond within 72 hours and carry out the removal as soon as we confirm it. We are a volunteer team: if we take longer, write again — we are not ignoring you.", pt: "Respondemos em um prazo-alvo de 72 horas e executamos a retirada assim que confirmamos. Somos uma equipe de voluntários: se demorarmos mais, insista, não estamos ignorando você." },
+              { es: "Verificamos de forma razonable que quien escribe es la persona titular o un familiar directo. No pedimos documentos por correo: contrastamos datos que solo esa persona o su familia conocerían. Es un equilibrio deliberado, porque exigir identificación formal en plena emergencia bloquearía a quien más lo necesita.", en: "We reasonably verify that the requester is the data subject or a direct relative. We do not ask for documents by email: we cross-check details only that person or their family would know. This is a deliberate balance: demanding formal ID in the middle of an emergency would block the people who need it most.", pt: "Verificamos de forma razoável que quem escreve é a pessoa titular ou um familiar direto. Não pedimos documentos por e-mail: conferimos dados que só essa pessoa ou sua família conheceriam. É um equilíbrio deliberado, porque exigir identificação formal em plena emergência bloquearia quem mais precisa." },
+              { es: "Respondemos en un plazo objetivo de 72 horas y ejecutamos el retiro tan pronto lo confirmamos. Somos un equipo de voluntarios: si tardamos más, insiste, no te estamos ignorando.", en: "We aim to respond within 72 hours and carry out the removal as soon as we confirm it. We are a volunteer team: if we take longer, write again. We are not ignoring you.", pt: "Respondemos em um prazo-alvo de 72 horas e executamos a retirada assim que confirmamos. Somos uma equipe de voluntários: se demorarmos mais, insista, não estamos ignorando você." },
               { es: "Un retiro elimina la ficha de la aplicación pública, del mapa, de la API de lectura y de las páginas compartibles. Las imágenes que ya se hayan compartido en redes por otras personas están fuera de nuestro alcance técnico.", en: "A takedown removes the record from the public app, the map, the read API and the shareable pages. Images others have already shared on social networks are technically beyond our reach.", pt: "Uma retirada elimina a ficha do aplicativo público, do mapa, da API de leitura e das páginas compartilháveis. As imagens que outras pessoas já tenham compartilhado em redes estão fora do nosso alcance técnico." },
               { es: "Registramos cada cambio en una bitácora interna inalterable, para que quede constancia de quién hizo qué y cuándo.", en: "We record every change in an append-only internal log, so there is a record of who did what and when.", pt: "Registramos cada mudança em um log interno inalterável, para que fique constando quem fez o quê e quando." },
             ],
@@ -1155,7 +1155,7 @@ export const DOCS: DocPage[] = [
           {
             text: {
               es: "Escríbenos con tu perfil y tus fuentes de información para darte acceso. Cada voluntario se verifica antes de habilitarlo: así protegemos la veracidad de los datos.",
-              en: "Write to us with your profile and your information sources so we can grant you access. Every volunteer is vetted before being enabled — that's how we protect the accuracy of the data.",
+              en: "Write to us with your profile and your information sources so we can grant you access. Every volunteer is vetted before being enabled. That's how we protect the accuracy of the data.",
               pt: "Escreva para nós com seu perfil e suas fontes de informação para liberarmos seu acesso. Cada voluntário é verificado antes de ser habilitado: é assim que protegemos a veracidade dos dados.",
             },
           },
@@ -1221,7 +1221,7 @@ export const DOCS: DocPage[] = [
           {
             bullets: [
               { es: "Inicia sesión en helpmapvzla.net/login con el correo con el que te aprobamos.", en: "Sign in at helpmapvzla.net/login with the email we approved you with.", pt: "Faça login em helpmapvzla.net/login com o e-mail pelo qual aprovamos você." },
-              { es: "Ya dentro del mapa, toca el ícono de engranaje en la barra superior: ese es tu panel.", en: "Once in the map, tap the gear icon in the top bar — that's your panel.", pt: "Já dentro do mapa, toque no ícone de engrenagem na barra superior: esse é o seu painel." },
+              { es: "Ya dentro del mapa, toca el ícono de engranaje en la barra superior: ese es tu panel.", en: "Once in the map, tap the gear icon in the top bar: that's your panel.", pt: "Já dentro do mapa, toque no ícone de engrenagem na barra superior: esse é o seu painel." },
               { es: "El punto rojo sobre el engranaje cuenta lo que espera revisión (aportes del público y reportes).", en: "The red dot on the gear counts what's awaiting review (public contributions and reports).", pt: "O ponto vermelho sobre a engrenagem conta o que está aguardando revisão (contribuições do público e relatos)." },
               { es: 'El botón "?" en la cabecera del panel reabre el tour de voluntarios cuando quieras.', en: 'The "?" button in the panel header reopens the volunteer tour any time.', pt: 'O botão "?" no cabeçalho do painel reabre o tour de voluntários quando você quiser.' },
             ],
@@ -1253,7 +1253,7 @@ export const DOCS: DocPage[] = [
               },
               {
                 es: "Tu panel: es la única vía que escribe directo en la base y se ve al instante. Por eso es la más rápida y también la que más cuidado exige.",
-                en: "Your panel: it's the only route that writes straight to the database and shows up instantly. That's why it's the fastest — and the one that demands the most care.",
+                en: "Your panel: it's the only route that writes straight to the database and shows up instantly. That's why it's the fastest, and the one that demands the most care.",
                 pt: "Seu painel: é a única via que escreve direto no banco e aparece na hora. Por isso é a mais rápida e também a que exige mais cuidado.",
               },
               {
@@ -1313,7 +1313,7 @@ export const DOCS: DocPage[] = [
             label: { es: "Sí puedes", en: "You can", pt: "Você pode" },
             bullets: [
               { es: "Crear y editar personas: datos, centro y estatus (Ingresado, De alta, Fallecido).", en: "Create and edit people: details, centre and status (Admitted, Discharged, Deceased).", pt: "Criar e editar pessoas: dados, centro e status (Internado, Alta, Falecido)." },
-              { es: 'Marcar y desmarcar "Verificado", que es lo que publica la foto y pone el check verde.', en: 'Turn "Verified" on and off — it is what publishes the photo and shows the green check.', pt: 'Marcar e desmarcar "Verificado", que é o que publica a foto e coloca o visto verde.' },
+              { es: 'Marcar y desmarcar "Verificado", que es lo que publica la foto y pone el check verde.', en: 'Turn "Verified" on and off: it is what publishes the photo and shows the green check.', pt: 'Marcar e desmarcar "Verificado", que é o que publica a foto e coloca o visto verde.' },
               { es: "Crear y editar centros de cualquier tipo (hospital, refugio, morgue, acopio, iniciativa civil), incluidas sus necesidades y sus contactos.", en: "Create and edit centres of any type (hospital, shelter, morgue, donation centre, civic initiative), including their needs and contacts.", pt: "Criar e editar centros de qualquer tipo (hospital, abrigo, necrotério, ponto de coleta, iniciativa civil), incluindo suas necessidades e contatos." },
               { es: "Subir listas fotografiadas al proceso de digitalización.", en: "Upload photographed lists into the digitization process.", pt: "Enviar listas fotografadas para o processo de digitalização." },
               { es: 'Crear y editar rescatados, y "Trasladarlos" cuando confirmes a qué centro llegaron.', en: 'Create and edit rescued people, and "Transfer" them when you confirm which centre they reached.', pt: 'Criar e editar resgatados e "Transferi-los" quando você confirmar a que centro chegaram.' },
@@ -1324,7 +1324,7 @@ export const DOCS: DocPage[] = [
             ],
           },
           {
-            label: { es: "No puedes — es solo de administrador", en: "You can't — admin only", pt: "Você não pode — é só de administrador" },
+            label: { es: "No puedes: es solo de administrador", en: "You can't: admin only", pt: "Você não pode: é só de administrador" },
             bullets: [
               { es: "Borrar cualquier cosa: personas, centros, rescatados u organizaciones. Puedes corregirlas todas, pero eliminar no.", en: "Delete anything: people, centres, rescued records or organizations. You can correct all of them, but not remove them.", pt: "Apagar qualquer coisa: pessoas, centros, resgatados ou organizações. Você pode corrigir todos, mas excluir não." },
               { es: "Crear, aprobar o revocar voluntarios.", en: "Create, approve or revoke volunteers.", pt: "Criar, aprovar ou revogar voluntários." },
@@ -1335,17 +1335,17 @@ export const DOCS: DocPage[] = [
           {
             label: { es: "Por qué el borrado no es tuyo", en: "Why deleting isn't yours", pt: "Por que apagar não é atribuição sua" },
             text: {
-              es: "Borrar un centro arrastra consigo a todas las personas registradas ahí, y un registro borrado por error es alguien que una familia deja de encontrar. Si algo está mal, corrígelo o cámbiale el estatus y avísale al equipo: siempre es mejor que eliminarlo. Este límite no es una barrera técnica que se pueda saltar desde el panel — está en el servidor, no en el botón.",
-              en: "Deleting a centre drags along everyone registered there, and a record deleted by mistake is someone a family stops finding. If something is wrong, correct it or change its status and tell the team: that's always better than removing it. This limit isn't a technical barrier you can bypass from the panel — it lives on the server, not in the button.",
-              pt: "Apagar um centro arrasta junto todas as pessoas registradas ali, e um registro apagado por engano é alguém que uma família deixa de encontrar. Se algo está errado, corrija ou mude o status e avise a equipe: é sempre melhor do que excluir. Esse limite não é uma barreira de tela que se possa contornar pelo painel — ele está no servidor, não no botão.",
+              es: "Borrar un centro arrastra consigo a todas las personas registradas ahí, y un registro borrado por error es alguien que una familia deja de encontrar. Si algo está mal, corrígelo o cámbiale el estatus y avísale al equipo: siempre es mejor que eliminarlo. Este límite no es una barrera técnica que se pueda saltar desde el panel: está en el servidor, no en el botón.",
+              en: "Deleting a centre drags along everyone registered there, and a record deleted by mistake is someone a family stops finding. If something is wrong, correct it or change its status and tell the team: that's always better than removing it. This limit isn't a technical barrier you can bypass from the panel: it lives on the server, not in the button.",
+              pt: "Apagar um centro arrasta junto todas as pessoas registradas ali, e um registro apagado por engano é alguém que uma família deixa de encontrar. Se algo está errado, corrija ou mude o status e avise a equipe: é sempre melhor do que excluir. Esse limite não é uma barreira de tela que se possa contornar pelo painel: ele está no servidor, não no botão.",
             },
           },
           {
             label: { es: "Tu acceso es revocable", en: "Your access is revocable", pt: "Seu acesso é revogável" },
             text: {
-              es: "Podemos quitarte el acceso en cualquier momento, y eso no es desconfianza: es justo lo que nos permite darte publicación inmediata sin una cola de revisión. Si pierdes el teléfono o crees que alguien entró a tu cuenta, avísanos de una vez — se corta en un minuto y no pasa nada.",
-              en: "We can remove your access at any time, and that isn't distrust: it's exactly what lets us give you instant publishing with no review queue. If you lose your phone or think someone got into your account, tell us right away — it's cut off in a minute and nothing else happens.",
-              pt: "Podemos retirar seu acesso a qualquer momento, e isso não é desconfiança: é justamente o que nos permite dar publicação imediata sem uma fila de revisão. Se você perder o celular ou achar que alguém entrou na sua conta, avise na hora — o acesso é cortado em um minuto e nada mais acontece.",
+              es: "Podemos quitarte el acceso en cualquier momento, y eso no es desconfianza: es justo lo que nos permite darte publicación inmediata sin una cola de revisión. Si pierdes el teléfono o crees que alguien entró a tu cuenta, avísanos de una vez: se corta en un minuto y no pasa nada.",
+              en: "We can remove your access at any time, and that isn't distrust: it's exactly what lets us give you instant publishing with no review queue. If you lose your phone or think someone got into your account, tell us right away: it's cut off in a minute and nothing else happens.",
+              pt: "Podemos retirar seu acesso a qualquer momento, e isso não é desconfiança: é justamente o que nos permite dar publicação imediata sem uma fila de revisão. Se você perder o celular ou achar que alguém entrou na sua conta, avise na hora: o acesso é cortado em um minuto e nada mais acontece.",
             },
           },
         ],
@@ -1503,9 +1503,9 @@ export const DOCS: DocPage[] = [
         blocks: [
           {
             text: {
-              es: "En una catástrofe, la primera necesidad es saber dónde está tu gente. HelpMap convierte información dispersa —hospitales, refugios, rescatistas, listas manuscritas— en un mapa verificado y buscable, en el teléfono, incluso sin buena señal. Es infraestructura cívica: la sostiene un equipo voluntario y la usan miles de familias.",
-              en: "In a disaster, the first need is knowing where your people are. HelpMap turns scattered information —hospitals, shelters, rescuers, handwritten lists— into a verified, searchable map, on the phone, even on a weak connection. It's civic infrastructure: run by a volunteer team and used by thousands of families.",
-              pt: "Em uma catástrofe, a primeira necessidade é saber onde está a sua gente. O HelpMap transforma informação dispersa —hospitais, abrigos, socorristas, listas manuscritas— em um mapa verificado e pesquisável, no celular, mesmo sem bom sinal. É infraestrutura cívica: sustentada por uma equipe voluntária e usada por milhares de famílias.",
+              es: "En una catástrofe, la primera necesidad es saber dónde está tu gente. HelpMap convierte información dispersa (hospitales, refugios, rescatistas, listas manuscritas) en un mapa verificado y buscable, en el teléfono, incluso sin buena señal. Es infraestructura cívica: la sostiene un equipo voluntario y la usan miles de familias.",
+              en: "In a disaster, the first need is knowing where your people are. HelpMap turns scattered information (hospitals, shelters, rescuers, handwritten lists) into a verified, searchable map, on the phone, even on a weak connection. It's civic infrastructure: run by a volunteer team and used by thousands of families.",
+              pt: "Em uma catástrofe, a primeira necessidade é saber onde está a sua gente. O HelpMap transforma informação dispersa (hospitais, abrigos, socorristas, listas manuscritas) em um mapa verificado e pesquisável, no celular, mesmo sem bom sinal. É infraestrutura cívica: sustentada por uma equipe voluntária e usada por milhares de famílias.",
             },
           },
         ],
@@ -1602,9 +1602,9 @@ export const DOCS: DocPage[] = [
         blocks: [
           {
             text: {
-              es: "HelpMap está pensado para replicarse. La emergencia fue en Venezuela, pero la necesidad —reunir familias, coordinar ayuda, dar información veraz— es universal. Si tu gobierno, ONG u organización quiere desplegar una instancia ante una emergencia, hablemos: buscamos que montar una nueva sea cuestión de horas, no de semanas.",
-              en: "HelpMap is built to be replicated. The emergency was in Venezuela, but the need —reuniting families, coordinating aid, giving truthful information— is universal. If your government, NGO or organization wants to deploy an instance in an emergency, let's talk: our goal is to make standing up a new one a matter of hours, not weeks.",
-              pt: "O HelpMap foi pensado para ser replicado. A emergência foi na Venezuela, mas a necessidade —reunir famílias, coordenar ajuda, dar informação verdadeira— é universal. Se o seu governo, ONG ou organização quiser implantar uma instância diante de uma emergência, vamos conversar: queremos que montar uma nova seja questão de horas, não de semanas.",
+              es: "HelpMap está pensado para replicarse. La emergencia fue en Venezuela, pero la necesidad (reunir familias, coordinar ayuda, dar información veraz) es universal. Si tu gobierno, ONG u organización quiere desplegar una instancia ante una emergencia, hablemos: buscamos que montar una nueva sea cuestión de horas, no de semanas.",
+              en: "HelpMap is built to be replicated. The emergency was in Venezuela, but the need (reuniting families, coordinating aid, giving truthful information) is universal. If your government, NGO or organization wants to deploy an instance in an emergency, let's talk: our goal is to make standing up a new one a matter of hours, not weeks.",
+              pt: "O HelpMap foi pensado para ser replicado. A emergência foi na Venezuela, mas a necessidade (reunir famílias, coordenar ajuda, dar informação verdadeira) é universal. Se o seu governo, ONG ou organização quiser implantar uma instância diante de uma emergência, vamos conversar: queremos que montar uma nova seja questão de horas, não de semanas.",
             },
           },
         ],
@@ -1614,9 +1614,9 @@ export const DOCS: DocPage[] = [
         blocks: [
           {
             text: {
-              es: "Todo el código de HelpMap es público y está publicado bajo licencia MIT, una de las más permisivas que existen: cualquiera puede leerlo, auditarlo, copiarlo, modificarlo y desplegarlo —incluso para su propia organización— sin pedirnos permiso ni pagar nada. Lo hacemos así por dos razones: una herramienta que maneja datos sensibles debe poder ser auditada por cualquiera, y en la próxima emergencia nadie debería empezar desde cero.",
-              en: "All of HelpMap's code is public and released under the MIT licence, one of the most permissive there is: anyone can read it, audit it, copy it, modify it and deploy it —including for their own organization— without asking us or paying anything. We do it this way for two reasons: a tool that handles sensitive data should be auditable by anyone, and in the next emergency nobody should have to start from scratch.",
-              pt: "Todo o código do HelpMap é público e está publicado sob licença MIT, uma das mais permissivas que existem: qualquer pessoa pode lê-lo, auditá-lo, copiá-lo, modificá-lo e implantá-lo —inclusive para a própria organização— sem nos pedir permissão nem pagar nada. Fazemos assim por duas razões: uma ferramenta que lida com dados sensíveis precisa poder ser auditada por qualquer um, e na próxima emergência ninguém deveria começar do zero.",
+              es: "Todo el código de HelpMap es público y está publicado bajo licencia MIT, una de las más permisivas que existen: cualquiera puede leerlo, auditarlo, copiarlo, modificarlo y desplegarlo, incluso para su propia organización, sin pedirnos permiso ni pagar nada. Lo hacemos así por dos razones: una herramienta que maneja datos sensibles debe poder ser auditada por cualquiera, y en la próxima emergencia nadie debería empezar desde cero.",
+              en: "All of HelpMap's code is public and released under the MIT licence, one of the most permissive there is: anyone can read it, audit it, copy it, modify it and deploy it, including for their own organization, without asking us or paying anything. We do it this way for two reasons: a tool that handles sensitive data should be auditable by anyone, and in the next emergency nobody should have to start from scratch.",
+              pt: "Todo o código do HelpMap é público e está publicado sob licença MIT, uma das mais permissivas que existem: qualquer pessoa pode lê-lo, auditá-lo, copiá-lo, modificá-lo e implantá-lo, inclusive para a própria organização, sem nos pedir permissão nem pagar nada. Fazemos assim por duas razões: uma ferramenta que lida com dados sensíveis precisa poder ser auditada por qualquer um, e na próxima emergência ninguém deveria começar do zero.",
             },
           },
           {
@@ -1646,7 +1646,7 @@ export const DOCS: DocPage[] = [
             bullets: [
               { es: "Escríbenos a info@helpmapvzla.net con el asunto \"Alianza\" o \"Financiamiento\".", en: "Write to info@helpmapvzla.net with the subject \"Partnership\" or \"Funding\".", pt: "Escreva para info@helpmapvzla.net com o assunto \"Aliança\" ou \"Financiamento\"." },
               { es: "Sitio: helpmapvzla.net · Instagram: @helpmapvzla", en: "Site: helpmapvzla.net · Instagram: @helpmapvzla", pt: "Site: helpmapvzla.net · Instagram: @helpmapvzla" },
-              { es: "Por Tropical Sadness x Imágenes Nacionales — un esfuerzo ciudadano.", en: "By Tropical Sadness x Imágenes Nacionales — a citizen effort.", pt: "Por Tropical Sadness x Imágenes Nacionales — um esforço cidadão." },
+              { es: "Por Tropical Sadness x Imágenes Nacionales. Un esfuerzo ciudadano.", en: "By Tropical Sadness x Imágenes Nacionales. A citizen effort.", pt: "Por Tropical Sadness x Imágenes Nacionales. Um esforço cidadão." },
             ],
           },
         ],
@@ -1669,9 +1669,9 @@ export const DOCS: DocPage[] = [
         blocks: [
           {
             text: {
-              es: "Una plataforma abierta para localizar personas y ayuda en emergencias. Está en línea en helpmapvzla.net desde la respuesta al terremoto de junio de 2026, y ayuda a ubicar a personas ingresadas en hospitales o en refugios —y a encontrar refugios y centros de acopio— en Caracas (Distrito Capital), La Guaira, Miranda y estados ampliados. Es de código abierto (licencia MIT) y sin fines de lucro.",
-              en: "An open platform to locate people and help in emergencies. It's live at helpmapvzla.net since the response to the June 2026 earthquake, helping locate people admitted to hospitals or sheltered —and find shelters and donation centres— in Caracas (Distrito Capital), La Guaira, Miranda and expanded states. It's open-source (MIT licence) and non-profit.",
-              pt: "Uma plataforma aberta para localizar pessoas e ajuda em emergências. Está no ar em helpmapvzla.net desde a resposta ao terremoto de junho de 2026 e ajuda a localizar pessoas internadas em hospitais ou abrigadas —e a encontrar abrigos e pontos de coleta— em Caracas (Distrito Capital), La Guaira, Miranda e estados ampliados. É de código aberto (licença MIT) e sem fins lucrativos.",
+              es: "Una plataforma abierta para localizar personas y ayuda en emergencias. Está en línea en helpmapvzla.net desde la respuesta al terremoto de junio de 2026, y ayuda a ubicar a personas ingresadas en hospitales o en refugios, y a encontrar refugios y centros de acopio, en Caracas (Distrito Capital), La Guaira, Miranda y estados ampliados. Es de código abierto (licencia MIT) y sin fines de lucro.",
+              en: "An open platform to locate people and help in emergencies. It's live at helpmapvzla.net since the response to the June 2026 earthquake, helping locate people admitted to hospitals or sheltered, and to find shelters and donation centres, in Caracas (Distrito Capital), La Guaira, Miranda and expanded states. It's open-source (MIT licence) and non-profit.",
+              pt: "Uma plataforma aberta para localizar pessoas e ajuda em emergências. Está no ar em helpmapvzla.net desde a resposta ao terremoto de junho de 2026 e ajuda a localizar pessoas internadas em hospitais ou abrigadas, e a encontrar abrigos e pontos de coleta, em Caracas (Distrito Capital), La Guaira, Miranda e estados ampliados. É de código aberto (licença MIT) e sem fins lucrativos.",
             },
           },
         ],
@@ -1681,9 +1681,9 @@ export const DOCS: DocPage[] = [
         blocks: [
           {
             text: {
-              es: "Un equipo de tres desarrolladores voluntarios (Mérida, Venezuela) —Tropical Sadness x Imágenes Nacionales— junto a una red de personal de salud, rescate y voluntariado civil. Es un esfuerzo ciudadano, sin fines de lucro.",
-              en: "A team of three volunteer developers (Mérida, Venezuela) —Tropical Sadness x Imágenes Nacionales— together with a network of health, rescue and civic-volunteer staff. It's a non-profit citizen effort.",
-              pt: "Uma equipe de três desenvolvedores voluntários (Mérida, Venezuela) —Tropical Sadness x Imágenes Nacionales— junto a uma rede de profissionais de saúde, resgate e voluntariado civil. É um esforço cidadão, sem fins lucrativos.",
+              es: "Un equipo de tres desarrolladores voluntarios de Mérida, Venezuela (Tropical Sadness x Imágenes Nacionales), junto a una red de personal de salud, rescate y voluntariado civil. Es un esfuerzo ciudadano, sin fines de lucro.",
+              en: "A team of three volunteer developers from Mérida, Venezuela (Tropical Sadness x Imágenes Nacionales), together with a network of health, rescue and civic-volunteer staff. It's a non-profit citizen effort.",
+              pt: "Uma equipe de três desenvolvedores voluntários de Mérida, Venezuela (Tropical Sadness x Imágenes Nacionales), junto a uma rede de profissionais de saúde, resgate e voluntariado civil. É um esforço cidadão, sem fins lucrativos.",
             },
           },
         ],
@@ -1700,8 +1700,8 @@ export const DOCS: DocPage[] = [
           },
           {
             bullets: [
-              { es: "Jorge Luis Márquez Monsalve — liderazgo técnico: infraestructura, modelo de datos, desarrollo full-stack y seguridad.", en: "Jorge Luis Márquez Monsalve — technical lead: infrastructure, data model, full-stack development and security.", pt: "Jorge Luis Márquez Monsalve — liderança técnica: infraestrutura, modelo de dados, desenvolvimento full-stack e segurança." },
-              { es: "Fernando Virgilio Marquina Benítez — coordinación del proyecto: arquitectura de datos y automatización.", en: "Fernando Virgilio Marquina Benítez — project coordination: data architecture and automation.", pt: "Fernando Virgilio Marquina Benítez — coordenação do projeto: arquitetura de dados e automação." },
+              { es: "Jorge Luis Márquez Monsalve, liderazgo técnico: infraestructura, modelo de datos, desarrollo full-stack y seguridad.", en: "Jorge Luis Márquez Monsalve, technical lead: infrastructure, data model, full-stack development and security.", pt: "Jorge Luis Márquez Monsalve, liderança técnica: infraestrutura, modelo de dados, desenvolvimento full-stack e segurança." },
+              { es: "Fernando Virgilio Marquina Benítez, coordinación del proyecto: arquitectura de datos y automatización.", en: "Fernando Virgilio Marquina Benítez, project coordination: data architecture and automation.", pt: "Fernando Virgilio Marquina Benítez, coordenação do projeto: arquitetura de dados e automação." },
             ],
           },
           {

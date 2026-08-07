@@ -18,6 +18,13 @@ export const VOLUNTEER_ROLES: { es: string; en: string; pt: string }[] = [
   { es: "Enfermeros y enfermeras", en: "Nurses", pt: "Enfermeiros e enfermeiras" },
   { es: "Personal de salud", en: "Health workers", pt: "Profissionais de saúde" },
   { es: "Rescatistas y Protección Civil", en: "Rescuers & Civil Protection", pt: "Resgatistas e Defesa Civil" },
+  // Whoever runs a shelter, kitchen or donation point knows who is there and what is
+  // missing — that is first-hand information too, and the old list left them out.
+  {
+    es: "Quien coordina un refugio, comedor o punto de acopio",
+    en: "Whoever runs a shelter, kitchen or donation point",
+    pt: "Quem coordena um abrigo, cozinha ou ponto de coleta",
+  },
   {
     es: "Con acceso a información veraz y de primera mano",
     en: "With access to truthful, first-hand information",
@@ -31,6 +38,7 @@ export const VOL_PROFILES: { value: string; es: string; en: string; pt: string }
   { value: "enfermero", es: "Enfermero/a", en: "Nurse", pt: "Enfermeiro/a" },
   { value: "salud", es: "Personal de salud", en: "Health worker", pt: "Profissional de saúde" },
   { value: "rescate", es: "Rescatista / Protección Civil", en: "Rescuer / Civil Protection", pt: "Resgatista / Defesa Civil" },
+  { value: "punto", es: "Coordino un refugio / comedor / acopio", en: "I run a shelter / kitchen / donation point", pt: "Coordeno um abrigo / cozinha / ponto de coleta" },
   { value: "otro", es: "Otro", en: "Other", pt: "Outro" },
 ];
 

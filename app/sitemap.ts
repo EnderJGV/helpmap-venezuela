@@ -33,6 +33,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      // The entry gate a first-time visitor is redirected to (see middleware.ts).
+      // Listed so it is indexable in its own right rather than only reachable
+      // through a redirect from "/".
+      url: `${SITE}/inicio`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
       url: `${SITE}/docs`,
       lastModified: now,
       changeFrequency: "weekly",

@@ -199,7 +199,7 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
   const [pubConfirm, setPubConfirm] = useState<string | null>(null);
   // Why the user is writing: drives the email subject + form copy. The contact form
   // is only reached from the volunteer / donations CTAs (no generic contact entry).
-  const [contactKind, setContactKind] = useState<"volunteer" | "donation" | "contact">("contact");
+  const [contactKind, setContactKind] = useState<"volunteer" | "donation" | "contact" | "iniciativa">("contact");
 
   // Public intake form + offline queue
   // FAB "+" menu (Reportar desaparecido / Aportar datos).
@@ -410,7 +410,8 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
   useEffect(() => {
     if (typeof window === "undefined") return;
     // Don't pop the first-run tour over the /inicio "ayudar" deep-link.
-    const wantsAyuda = new URLSearchParams(window.location.search).get("ayuda") === "1";
+    const qp = new URLSearchParams(window.location.search);
+    const wantsAyuda = qp.get("ayuda") === "1" || qp.get("iniciativa") === "1";
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (!wantsAyuda && !localStorage.getItem(TOUR_KEY)) setTourOpen(true);
   }, []);
@@ -421,10 +422,32 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     if (params.get("ayuda") !== "1") return;
+    // Land on the panel INTRO, not the signup form. "Quiero ayudar" on /inicio is now
+    // a broad invitation (register an initiative, contribute data, deliver what's
+    // needed, or join the team) — dropping straight into the vetted-professional
+    // application form would turn away everyone who isn't clinical staff.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setVolAutoForm(true); // skip the intro panel → open the form directly
     setView("volunteer");
     params.delete("ayuda");
+    const qs = params.toString();
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + (qs ? `?${qs}` : "") + window.location.hash,
+    );
+  }, []);
+
+  // Deep-link from the /inicio campaign block: `?iniciativa=1` opens the contact form
+  // pre-tagged as an initiative registration, so the team gets it under an [Iniciativa]
+  // subject instead of mixed into the general inbox. Same strip-the-param behaviour.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("iniciativa") !== "1") return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setContactKind("iniciativa");
+    setView("contact");
+    params.delete("iniciativa");
     const qs = params.toString();
     window.history.replaceState(
       null,
@@ -1570,7 +1593,7 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
   // ---- Volunteer / donation email (in-app, via nodemailer) ---------------
   // Opens the "Escríbenos" form. The form state lives in ContactView; we only remember
   // which `kind` opened it (passed as a prop, sent to /api/contact for the subject tag).
-  const openContact = (kind: "volunteer" | "donation" | "contact") => {
+  const openContact = (kind: "volunteer" | "donation" | "contact" | "iniciativa") => {
     setContactKind(kind);
     setView("contact");
   };
@@ -2485,6 +2508,18 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
           showToast={showToast}
           autoOpen={volAutoForm}
           onEmailContact={() => openContact("volunteer")}
+          onRegisterInitiative={() => {
+            setVolAutoForm(false);
+            openContact("iniciativa");
+          }}
+          onContributeData={() => {
+            setVolAutoForm(false);
+            setView("report");
+          }}
+          onSeeNeeds={() => {
+            setVolAutoForm(false);
+            setView("refugios");
+          }}
           onClose={() => {
             setView(null);
             setVolAutoForm(false);

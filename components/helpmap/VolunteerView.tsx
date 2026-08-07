@@ -12,6 +12,9 @@ export function VolunteerView({
   showToast,
   autoOpen = false,
   onEmailContact,
+  onRegisterInitiative,
+  onContributeData,
+  onSeeNeeds,
   onClose,
 }: {
   t: Strings;
@@ -19,6 +22,12 @@ export function VolunteerView({
   showToast: (m: string) => void;
   autoOpen?: boolean; // start on the signup form (deep-link from /inicio "Quiero ayudar")
   onEmailContact: () => void;
+  // The three ungated paths. The staff role is vetted because it grants live-publish
+  // over people's records; helping is not gated, so the panel must offer real actions
+  // to everyone else instead of turning them away.
+  onRegisterInitiative: () => void;
+  onContributeData: () => void;
+  onSeeNeeds: () => void;
   onClose: () => void;
 }) {
   const [name, setName] = useState("");
@@ -95,7 +104,70 @@ export function VolunteerView({
         <span className="ohtitle">{t.volunteerTitle}</span>
       </div>
       <div className="ovbody">
-        <p className="donate-sub">{t.volunteerSub}</p>
+        {/* Hero. The old intro promised "two ways to join" without naming them, which
+            left the reader to infer the structure from the rest of the screen. It now
+            names both paths in one sentence, under a headline with actual weight. */}
+        {!open && !done && (
+          <div className="vol-hero">
+            <h2 className="vol-hero-h">{t.volHeroH}</h2>
+            <p className="vol-hero-p">{t.volunteerSub}</p>
+          </div>
+        )}
+        {(open || done) && <p className="donate-sub">{t.volunteerSub}</p>}
+
+        {/* Path 1 — open to anyone. Rendered FIRST and only when the signup form is
+            closed: most people arriving here are not clinical staff, and the old panel
+            sent them straight into a vetted-professionals pitch. */}
+        {!open && !done && (
+          <section className="vol-other">
+            <div className="vol-sec">
+              <span className="vol-sec-n" aria-hidden="true">1</span>
+              <div className="vol-sec-tx">
+                <h3 className="vol-sec-h">
+                  {t.volOtherTitle}
+                  <span className="vol-pill vol-pill-open">{t.volPillOpen}</span>
+                </h3>
+                <p className="vol-other-s">{t.volOtherSub}</p>
+              </div>
+            </div>
+            <button className="vol-way" onClick={onRegisterInitiative}>
+              <span className="vol-way-ic vol-way-ini" aria-hidden="true">{ICON.heart}</span>
+              <span className="vol-way-tx">
+                <span className="vol-way-h">{t.volOtherIniTitle}</span>
+                <span className="vol-way-d">{t.volOtherIniDesc}</span>
+              </span>
+            </button>
+            <button className="vol-way" onClick={onContributeData}>
+              <span className="vol-way-ic vol-way-data" aria-hidden="true">{ICON.users}</span>
+              <span className="vol-way-tx">
+                <span className="vol-way-h">{t.volOtherDataTitle}</span>
+                <span className="vol-way-d">{t.volOtherDataDesc}</span>
+              </span>
+            </button>
+            <button className="vol-way" onClick={onSeeNeeds}>
+              <span className="vol-way-ic vol-way-needs" aria-hidden="true">{ICON.box}</span>
+              <span className="vol-way-tx">
+                <span className="vol-way-h">{t.volOtherNeedsTitle}</span>
+                <span className="vol-way-d">{t.volOtherNeedsDesc}</span>
+              </span>
+            </button>
+          </section>
+        )}
+
+        {/* Path 2 — the vetted staff role. Gated on purpose: it grants live-publish
+            over people's records (CLAUDE.md §14). The pill says so up front, so nobody
+            fills the form expecting instant access. */}
+        {!open && !done && (
+          <div className="vol-sec vol-sec-gated">
+            <span className="vol-sec-n" aria-hidden="true">2</span>
+            <div className="vol-sec-tx">
+              <h3 className="vol-sec-h">
+                {t.volGatedTitle}
+                <span className="vol-pill vol-pill-gated">{t.volPillGated}</span>
+              </h3>
+            </div>
+          </div>
+        )}
         <div className="vol-roles">
           {VOLUNTEER_ROLES.map((r) => (
             <div className="vol-role" key={r.es}>

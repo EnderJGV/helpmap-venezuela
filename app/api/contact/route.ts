@@ -68,7 +68,10 @@ export async function POST(request: Request) {
   const images = Array.isArray(body.images)
     ? body.images.filter((x): x is string => typeof x === "string").slice(0, 4)
     : [];
-  const kind = body.kind === "volunteer" || body.kind === "donation" ? body.kind : undefined;
+  const kind =
+    body.kind === "volunteer" || body.kind === "donation" || body.kind === "iniciativa"
+      ? body.kind
+      : undefined;
 
   // Soft content heuristic → TAG (never drop) so a false positive still reaches the team.
   const suspicious = spamScore(message, body.name) >= SPAM_TAG_AT;

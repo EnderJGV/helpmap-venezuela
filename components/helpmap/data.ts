@@ -323,11 +323,24 @@ export interface Strings {
   volunteer: string; volunteerTitle: string; volunteerSub: string; volunteerAsk: string;
   volunteerWa: string; volunteerEmail: string; volunteerWaMsg: string; volunteerEmailSubj: string;
   volunteerNote: string;
+  // Second path in the volunteer panel. The staff role is gated (it grants live-publish
+  // over people's records), but "helping" is not — these are the things anyone can do
+  // today without being vetted. Without this block the panel reads as "health and rescue
+  // staff only", which turns away the volunteers and civic initiatives we are recruiting.
+  volHeroH: string; volPillOpen: string; volPillGated: string;
+  volOtherTitle: string; volOtherSub: string;
+  volOtherIniTitle: string; volOtherIniDesc: string;
+  volOtherDataTitle: string; volOtherDataDesc: string;
+  volOtherNeedsTitle: string; volOtherNeedsDesc: string;
+  volGatedTitle: string;
   donateJoin: string; donateJoinSub: string; donateJoinCta: string;
   infoNeededTitle: string; infoNeeded: string;
   shareDisclosure: string;
   trustLine: string; trustCta: string;
   contact: string; contactTitle: string; contactSub: string; contactName: string;
+  // Shown instead of contactSub when the form was opened from the /inicio campaign
+  // (?iniciativa=1) — tells the person exactly what we need to publish their pin.
+  contactSubIniciativa: string;
   contactEmailLabel: string; contactMsg: string; contactPhotos: string; contactAddPhoto: string;
   contactSend: string; contactSending: string; contactSent: string; contactError: string;
   contactAckTitle: string; contactAckBody: string; contactAckClose: string;
@@ -500,15 +513,30 @@ export const T: Record<Lang, Strings> = {
     volunteer: "Ayudar",
     volunteerTitle: "Súmate para ayudar",
     volunteerSub:
-      "HelpMap es un esfuerzo ciudadano que se construye con personal de salud y rescate en el terreno. Mientras más datos podamos confirmar, más rápido llenamos el mapa y más familias se reúnen.",
+      "Puedes empezar ahora mismo, sin credenciales. Y si tienes información de primera mano, ya sea desde un hospital, un rescate o un punto de ayuda, te damos acceso al panel para publicarla.",
     volunteerAsk:
-      "¿Quieres ayudar? Escríbenos con tu perfil y tus fuentes de información para darte acceso. Verificamos a cada persona antes de habilitarla: así protegemos la veracidad de los datos.",
+      "Si tienes acceso a información de primera mano, escríbenos con tu perfil y tus fuentes para darte acceso al panel. Verificamos a cada persona antes de habilitarla: así protegemos la veracidad de los datos.",
     volunteerWa: "Escríbenos por WhatsApp",
     volunteerEmail: "Escríbenos por correo",
     volunteerWaMsg: "Hola, quiero ayudar con HelpMap VE. Mi perfil es: (ej. médico, enfermero, rescatista) ___. Mis fuentes de información son: ___.",
     volunteerEmailSubj: "Quiero ayudar en HelpMap VE (perfil y fuentes)",
     volunteerNote:
       "Verificamos a cada colaborador. Los datos siempre se confirman con profesionales antes de publicarse.",
+    volHeroH: "Toda ayuda cuenta",
+    volPillOpen: "Abierto a todos",
+    volPillGated: "Requiere verificación",
+    volGatedTitle: "Tengo información de primera mano",
+    volOtherTitle: "Ayuda ahora mismo",
+    volOtherSub: "Tres cosas que puede hacer cualquiera, hoy, sin registrarse.",
+    volOtherIniTitle: "Registrar una iniciativa civil",
+    volOtherIniDesc:
+      "¿Tienes una brigada, una olla, un punto de agua, apoyo psicológico, rescate animal? La ponemos en el mapa para que la gente sepa dónde ir.",
+    volOtherDataTitle: "Aportar datos de una persona",
+    volOtherDataDesc:
+      "Si sabes dónde está alguien que fue trasladado, cuéntanoslo. El equipo lo verifica antes de publicarlo.",
+    volOtherNeedsTitle: "Llevar o difundir lo que hace falta",
+    volOtherNeedsDesc:
+      "Mira qué necesita cada refugio y centro de acopio hoy. Acércales lo que puedas, o comparte para que llegue a más gente.",
     donateJoin: "¿Ayudas con comida o medicamentos?",
     donateJoinSub:
       "Si entregas comidas o donaciones de medicamentos verificables, podemos sumarte a esta lista para que más gente te encuentre. Escríbenos.",
@@ -523,6 +551,8 @@ export const T: Record<Lang, Strings> = {
     contact: "Contacto",
     contactTitle: "Escríbenos",
     contactSub: "Envíanos un mensaje. Puedes adjuntar imágenes (por ejemplo, listas o documentos).",
+    contactSubIniciativa:
+      "Cuéntanos de tu iniciativa para ponerla en el mapa: qué hacen, dónde están (dirección o punto de referencia), horario, cómo puede ayudar la gente y un contacto. Puedes adjuntar fotos. Verificamos antes de publicar.",
     contactName: "Tu nombre (opcional)",
     contactEmailLabel: "Tu correo (para responderte)",
     contactMsg: "Mensaje",
@@ -772,7 +802,7 @@ export const T: Record<Lang, Strings> = {
     centerSearch: "Search center…",
     comedorTitle: "Free community kitchen",
     comedorDesc:
-      "Run by World Central Kitchen. Free hot meals for anyone who needs them — no registration and no searching a list.",
+      "Run by World Central Kitchen. Free hot meals for anyone who needs them. No registration and no searching a list.",
     comedorHours: "Meals served 12:00–1:30 p.m. (local time).",
     comedorDonate: "Support World Central Kitchen",
     staleData: "Data may be out of date (offline)",
@@ -856,15 +886,30 @@ export const T: Record<Lang, Strings> = {
     volunteer: "Help",
     volunteerTitle: "Join in and help",
     volunteerSub:
-      "HelpMap is a citizen effort built with health and rescue staff on the ground. The more data we can confirm, the faster we fill the map and the more families reunite.",
+      "You can start right now, no credentials needed. And if you have first-hand information, whether from a hospital, a rescue or an aid point, we'll give you panel access to publish it.",
     volunteerAsk:
-      "Want to help? Message us with your profile and your information sources so we can grant you access. Every volunteer is vetted before being enabled. That's how we protect the accuracy of the data.",
+      "If you have access to first-hand information, message us with your profile and your sources so we can grant you panel access. Every person is vetted before being enabled. That's how we protect the accuracy of the data.",
     volunteerWa: "Message us on WhatsApp",
     volunteerEmail: "Email us",
     volunteerWaMsg: "Hi, I'd like to help with HelpMap VE. My profile is: (e.g. doctor, nurse, rescuer) ___. My information sources are: ___.",
     volunteerEmailSubj: "I want to help at HelpMap VE (profile and sources)",
     volunteerNote:
       "We vet every collaborator. Data is always confirmed with professionals before it's published.",
+    volHeroH: "Every kind of help counts",
+    volPillOpen: "Open to everyone",
+    volPillGated: "Requires vetting",
+    volGatedTitle: "I have first-hand information",
+    volOtherTitle: "Help right now",
+    volOtherSub: "Three things anyone can do today, without signing up.",
+    volOtherIniTitle: "Register a civic initiative",
+    volOtherIniDesc:
+      "Running a brigade, a community kitchen, a water point, psychological support, animal rescue? We'll put it on the map so people know where to go.",
+    volOtherDataTitle: "Contribute information about a person",
+    volOtherDataDesc:
+      "If you know where someone who was transferred is, tell us. The team verifies it before publishing.",
+    volOtherNeedsTitle: "Deliver or spread what's needed",
+    volOtherNeedsDesc:
+      "See what each shelter and donation point needs today. Bring them what you can, or share it so it reaches more people.",
     donateJoin: "Helping with food or medicine?",
     donateJoinSub:
       "If you provide meals or verifiable medication donations, we can add you to this list so more people can find you. Get in touch.",
@@ -879,6 +924,8 @@ export const T: Record<Lang, Strings> = {
     contact: "Contact",
     contactTitle: "Write to us",
     contactSub: "Send us a message. You can attach images (e.g. lists or documents).",
+    contactSubIniciativa:
+      "Tell us about your initiative so we can put it on the map: what you do, where you are (address or landmark), opening hours, how people can help, and a contact. You can attach photos. We verify before publishing.",
     contactName: "Your name (optional)",
     contactEmailLabel: "Your email (so we can reply)",
     contactMsg: "Message",
@@ -1083,7 +1130,7 @@ export const T: Record<Lang, Strings> = {
     f_refAddress: "Address / reference",
     f_refAnimal: "Is it an animal shelter?",
     f_refEstado: "Point status",
-    f_refEstadoHint: "Still open? Mark it closed or full as soon as you know — people decide based on this.",
+    f_refEstadoHint: "Still open? Mark it closed or full as soon as you know. People decide based on this.",
     f_refEstadoUnknown: "No data",
     sheetFold: "Hide the list",
     sheetUnfold: "Show the list",
@@ -1212,15 +1259,30 @@ export const T: Record<Lang, Strings> = {
     volunteer: "Ajudar",
     volunteerTitle: "Junte-se para ajudar",
     volunteerSub:
-      "HelpMap é um esforço cidadão construído com profissionais de saúde e resgate no terreno. Quanto mais dados pudermos confirmar, mais rápido preenchemos o mapa e mais famílias se reencontram.",
+      "Você pode começar agora mesmo, sem credenciais. E se tiver informação em primeira mão, seja de um hospital, um resgate ou um ponto de ajuda, damos acesso ao painel para publicá-la.",
     volunteerAsk:
-      "Quer ajudar? Escreva para nós com seu perfil e suas fontes de informação para liberarmos seu acesso. Verificamos cada pessoa antes de habilitá-la: assim protegemos a veracidade dos dados.",
+      "Se você tem acesso a informação em primeira mão, escreva para nós com seu perfil e suas fontes para liberarmos seu acesso ao painel. Verificamos cada pessoa antes de habilitá-la: assim protegemos a veracidade dos dados.",
     volunteerWa: "Fale conosco pelo WhatsApp",
     volunteerEmail: "Fale conosco por e-mail",
     volunteerWaMsg: "Olá, quero ajudar com o HelpMap VE. Meu perfil é: (ex. médico, enfermeiro, resgatista) ___. Minhas fontes de informação são: ___.",
     volunteerEmailSubj: "Quero ajudar no HelpMap VE (perfil e fontes)",
     volunteerNote:
       "Verificamos cada colaborador. Os dados são sempre confirmados com profissionais antes de serem publicados.",
+    volHeroH: "Toda ajuda conta",
+    volPillOpen: "Aberto a todos",
+    volPillGated: "Requer verificação",
+    volGatedTitle: "Tenho informação em primeira mão",
+    volOtherTitle: "Ajude agora mesmo",
+    volOtherSub: "Três coisas que qualquer pessoa pode fazer hoje, sem se cadastrar.",
+    volOtherIniTitle: "Registrar uma iniciativa civil",
+    volOtherIniDesc:
+      "Tem uma brigada, uma cozinha comunitária, um ponto de água, apoio psicológico, resgate animal? Colocamos no mapa para as pessoas saberem onde ir.",
+    volOtherDataTitle: "Contribuir com dados de uma pessoa",
+    volOtherDataDesc:
+      "Se você sabe onde está alguém que foi transferido, conte-nos. A equipe verifica antes de publicar.",
+    volOtherNeedsTitle: "Levar ou divulgar o que falta",
+    volOtherNeedsDesc:
+      "Veja o que cada abrigo e ponto de coleta precisa hoje. Leve o que puder, ou compartilhe para alcançar mais gente.",
     donateJoin: "Ajuda com comida ou remédios?",
     donateJoinSub:
       "Se você distribui refeições ou doações de remédios verificáveis, podemos adicioná-lo a esta lista para que mais pessoas o encontrem. Fale conosco.",
@@ -1235,6 +1297,8 @@ export const T: Record<Lang, Strings> = {
     contact: "Contato",
     contactTitle: "Fale conosco",
     contactSub: "Envie-nos uma mensagem. Você pode anexar imagens (por exemplo, listas ou documentos).",
+    contactSubIniciativa:
+      "Conte-nos sobre sua iniciativa para colocá-la no mapa: o que fazem, onde estão (endereço ou ponto de referência), horário, como as pessoas podem ajudar e um contato. Você pode anexar fotos. Verificamos antes de publicar.",
     contactName: "Seu nome (opcional)",
     contactEmailLabel: "Seu e-mail (para responder)",
     contactMsg: "Mensagem",
@@ -1439,7 +1503,7 @@ export const T: Record<Lang, Strings> = {
     f_refAddress: "Endereço / referência",
     f_refAnimal: "É abrigo de animais?",
     f_refEstado: "Estado do ponto",
-    f_refEstadoHint: "Continua aberto? Marque fechado ou lotado assim que souber — as pessoas decidem com isso.",
+    f_refEstadoHint: "Continua aberto? Marque fechado ou lotado assim que souber. As pessoas decidem com isso.",
     f_refEstadoUnknown: "Sem dado",
     sheetFold: "Ocultar a lista",
     sheetUnfold: "Mostrar a lista",

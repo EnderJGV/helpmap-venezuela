@@ -15,7 +15,7 @@ export function ContactView({
 }: {
   t: Strings;
   lang: Lang;
-  kind: "volunteer" | "donation" | "contact";
+  kind: "volunteer" | "donation" | "contact" | "iniciativa";
   showToast: (m: string) => void;
   onClose: () => void;
 }) {
@@ -98,7 +98,7 @@ export function ContactView({
           </div>
         ) : (
           <div className="form">
-            <p className="donate-sub">{t.contactSub}</p>
+            <p className="donate-sub">{kind === "iniciativa" ? t.contactSubIniciativa : t.contactSub}</p>
             {/* Honeypot: hidden from humans (off-screen, not tabbable, aria-hidden). Bots
                 that auto-fill every field will populate it → server drops it. */}
             <input
