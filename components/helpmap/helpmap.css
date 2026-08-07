@@ -137,7 +137,7 @@ body{margin:0;background:#fff}
 .hctx{font-size:0.6875rem;font-weight:600;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 9px;display:inline-flex;align-items:center;gap:7px;max-width:170px}
 .hctx span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hctx i{font-style:normal;cursor:pointer;color:var(--mut);font-size:0.75rem;flex:0 0 auto}
-.hfresh{font-size:0.6875rem;color:var(--mut);width:100%;text-align:left}
+.hfresh{display:block;font-size:0.6875rem;color:var(--mut);width:100%;text-align:left}
 .list{flex:1;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom)}
 .card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:none;border-bottom:1px solid var(--line);padding:13px 15px;cursor:pointer}
 .av{width:44px;height:44px;border-radius:50%;background:var(--soft2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:0.9375rem;flex:0 0 auto;overflow:hidden}

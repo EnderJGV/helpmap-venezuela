@@ -2121,7 +2121,10 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
           onClick={() => (sheetMin ? setSheetMin(false) : setSheetOpen((s) => !s))}
         >
           <span className="hbar"></span>
-          <div className="hrow2">
+          {/* span, not div: a <button> may only contain phrasing content — a block
+              element here is an HTML conformance error. Both carry an explicit
+              `display` in the CSS, so the layout is unchanged. */}
+          <span className="hrow2">
             <span className="hcount">
               {selStateLoc && !selHasPatients ? (
                 <span className="hkind">{TYPE_META[selStateLoc.type][lang]}</span>
@@ -2145,16 +2148,16 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
                 </i>
               </span>
             )}
-          </div>
+          </span>
           {/* Whole-list freshness (not just per-card): "hace 6h" per record hides how stale
               the rest of a hospital's list might be, so surface one number for the selection. */}
           {listActive && listFreshest && (
-            <div className="hfresh">
+            <span className="hfresh">
               {(locationSel && locById[locationSel]
                 ? t.listFreshnessNamed.replace("{name}", locById[locationSel]!.canonical_name)
                 : t.listFreshness
               ).replace("{time}", timeAgo(listFreshest, lang))}
-            </div>
+            </span>
           )}
         </button>
         <div className="list">
