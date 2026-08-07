@@ -18,8 +18,14 @@ Last verified: **2026-08-06**.
 this repository. Every dependency is resolved at build time from the npm registry or loaded
 at runtime from a public CDN, and is listed below.
 
-Consequently, the only copyrightable material committed here is original work by the project
-authors and contributors, licensed under the MIT License.
+One third-party **text** is included, and it is not code:
+
+| File | Source | License | Notes |
+|---|---|---|---|
+| `CODE_OF_CONDUCT.md` | [Contributor Covenant](https://www.contributor-covenant.org) v2.1 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Adapted. Attribution is carried in the document itself, as the license requires. The section "Our Responsibilities in a Disaster Context" and the closing paragraph of the Permanent Ban guideline are original additions by this project. |
+
+With that exception, the only copyrightable material committed here is original work by the
+project authors and contributors, licensed under the MIT License.
 
 ---
 
