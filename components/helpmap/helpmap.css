@@ -265,6 +265,8 @@ body{margin:0;background:#fff}
 .upload-remove{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-size:0.7813rem;font-weight:600;color:var(--ink);cursor:pointer}
 .note{display:flex;gap:9px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:0.7188rem;color:#454a53;line-height:1.45}
 .note svg{width:16px;height:16px;flex:0 0 auto;color:var(--mut);margin-top:1px}
+/* Collection notice on the public forms (PrivacyNotice.tsx). */
+.note-link{color:var(--brand,#2563eb);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 /* Admin maintenance toggle: turns the public maintenance banner on/off. */
 .maint-toggle{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:14px;background:#fff}
 .maint-toggle-on{border-color:var(--danger);background:color-mix(in oklch,var(--danger) 7%,#fff)}

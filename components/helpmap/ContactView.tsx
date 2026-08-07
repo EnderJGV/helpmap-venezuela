@@ -1,17 +1,20 @@
 import { useRef, useState } from "react";
 import { ICON } from "./icons";
 import { compressImage } from "./uploadPhoto";
-import type { Strings } from "./data";
+import type { Lang, Strings } from "./data";
+import { PrivacyNotice } from "./PrivacyNotice";
 
 // "Escríbenos" contact form (volunteer/donation/contact). Owns its own form state; the
 // caller passes which `kind` opened it (sent to /api/contact for the subject tag).
 export function ContactView({
   t,
+  lang,
   kind,
   showToast,
   onClose,
 }: {
   t: Strings;
+  lang: Lang;
   kind: "volunteer" | "donation" | "contact";
   showToast: (m: string) => void;
   onClose: () => void;
@@ -146,6 +149,7 @@ export function ContactView({
                 </label>
               )}
             </div>
+            <PrivacyNotice t={t} lang={lang} />
             <button className="btnp" onClick={send} disabled={busy}>
               {ICON.mail}
               {busy ? t.contactSending : t.contactSend}

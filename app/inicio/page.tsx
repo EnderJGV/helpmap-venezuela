@@ -75,6 +75,20 @@ export default function InicioPage() {
 
         <footer style={S.foot}>
           <span style={S.footText}>Un esfuerzo ciudadano · tropicalsadness × imagenesnacionales</span>
+          {/* Legal notices must be reachable from the product, not only from /docs. */}
+          <span style={S.footLinks}>
+            <Link href="/docs/politica-privacidad" style={S.footLink}>
+              Privacidad
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link href="/docs/terminos" style={S.footLink}>
+              Términos de uso
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link href="/docs" style={S.footLink}>
+              Documentación
+            </Link>
+          </span>
         </footer>
       </div>
     </main>
@@ -164,4 +178,14 @@ const S: Record<string, React.CSSProperties> = {
     gap: 10,
   },
   footText: { fontSize: 11.5, color: "#7b8398", textAlign: "center", letterSpacing: ".2px" },
+  footLinks: {
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 8,
+    fontSize: 11.5,
+    color: "#5f6779",
+  },
+  footLink: { color: "#8b93a7", textDecoration: "none", borderBottom: "1px solid rgba(139,147,167,.35)" },
 };

@@ -2444,7 +2444,7 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
 
       {/* ---- Contribute overlay (public → contributions moderation queue) ---- */}
       {view === "contribute" && selP && (
-        <ContributeView t={t} patient={selP} showToast={showToast} onClose={() => setView("detail")} />
+        <ContributeView t={t} lang={lang} patient={selP} showToast={showToast} onClose={() => setView("detail")} />
       )}
 
       {/* ---- Share overlay ---- */}
@@ -2491,7 +2491,7 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
 
       {/* ---- Contact overlay (public; sends an in-app email + image attachments) ---- */}
       {view === "contact" && (
-        <ContactView t={t} kind={contactKind} showToast={showToast} onClose={() => setView(null)} />
+        <ContactView t={t} lang={lang} kind={contactKind} showToast={showToast} onClose={() => setView(null)} />
       )}
 
       {/* ---- Report overlay (public intake; submits for review, not to DB) ---- */}
@@ -2509,7 +2509,7 @@ export default function HelpMap({ accent, mapLabels = true, showReport = true }:
 
       {/* ---- Report a missing person (public "Reportar" → /api/reports queue+email) ---- */}
       {view === "reportMissing" && (
-        <ReportMissingView t={t} showToast={showToast} onClose={() => setView(null)} />
+        <ReportMissingView t={t} lang={lang} showToast={showToast} onClose={() => setView(null)} />
       )}
 
       {/* ---- Rescued people (public list) — field info network, no map pins ---- */}

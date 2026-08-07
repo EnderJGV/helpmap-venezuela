@@ -72,27 +72,35 @@ export default async function DocPage({ params, searchParams }: Props) {
                 )}
                 {(b.link || b.links) && (
                   <div className="doc-links">
-                    {[...(b.link ? [b.link] : []), ...(b.links ?? [])].map((lk, k) => (
-                      <a
-                        key={k}
-                        className="doc-link"
-                        href={lk.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {tr(lk.label, lang)}
-                        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-                          <path
-                            d="M7 17 17 7M9 7h8v8"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      </a>
-                    ))}
+                    {[...(b.link ? [b.link] : []), ...(b.links ?? [])].map((lk, k) =>
+                      // Internal doc cross-links stay in the same tab and carry the
+                      // current language, so an English reader doesn't land on Spanish.
+                      lk.href.startsWith("/") ? (
+                        <Link key={k} className="doc-link" href={`${lk.href}${qs(lang)}`}>
+                          {tr(lk.label, lang)}
+                        </Link>
+                      ) : (
+                        <a
+                          key={k}
+                          className="doc-link"
+                          href={lk.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {tr(lk.label, lang)}
+                          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                            <path
+                              d="M7 17 17 7M9 7h8v8"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </a>
+                      ),
+                    )}
                   </div>
                 )}
               </div>

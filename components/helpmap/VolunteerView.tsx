@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ICON } from "./icons";
 import { VOLUNTEER, VOLUNTEER_ROLES, VOL_PROFILES } from "./constants";
 import type { Lang, Strings } from "./data";
+import { PrivacyNotice } from "./PrivacyNotice";
 
 // "Súmate al voluntariado" panel: recruiting info + the self-signup form (→ pending queue,
 // admin approves). Owns its own form/toggle state. Email CTA delegates to the caller.
@@ -166,6 +167,7 @@ export function VolunteerView({
               </svg>
               {t.volSignupNote}
             </div>
+            <PrivacyNotice t={t} lang={lang} />
             <div className="ebtns">
               <button className="btng" onClick={() => setOpen(false)}>
                 {t.cancel}

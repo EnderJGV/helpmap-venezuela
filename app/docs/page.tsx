@@ -86,6 +86,24 @@ const SECTIONS: { title: Lstr; desc: Lstr; href?: string; feature?: boolean }[] 
     href: "/docs/manual-voluntario",
   },
   {
+    title: { es: "Política de privacidad", en: "Privacy policy", pt: "Política de privacidade" },
+    desc: {
+      es: "La versión completa: quién responde por los datos, base legal, proveedores, cuánto conservamos y cómo pedir que retiremos un registro.",
+      en: "The full version: who is accountable for the data, legal basis, providers, how long we keep it and how to ask us to take a record down.",
+      pt: "A versão completa: quem responde pelos dados, base legal, provedores, por quanto tempo guardamos e como pedir que retiremos um registro.",
+    },
+    href: "/docs/politica-privacidad",
+  },
+  {
+    title: { es: "Términos de uso", en: "Terms of use", pt: "Termos de uso" },
+    desc: {
+      es: "Para qué sirve HelpMap, qué garantizamos y qué no, y los usos que no vamos a tolerar.",
+      en: "What HelpMap is for, what we guarantee and what we don't, and the uses we will not tolerate.",
+      pt: "Para que serve o HelpMap, o que garantimos e o que não, e os usos que não vamos tolerar.",
+    },
+    href: "/docs/terminos",
+  },
+  {
     title: { es: "Para prensa y aliados", en: "For press & partners", pt: "Para imprensa e parceiros" },
     desc: {
       es: "Qué es HelpMap VE, quién lo construye y cómo citar o colaborar con el proyecto.",
@@ -154,6 +172,21 @@ const ICONS: Record<string, React.ReactNode> = {
       <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
       <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
       <path d="m9.5 9.5 1.5 1.5 3-3" />
+    </>,
+  ),
+  "politica-privacidad": sv(
+    <>
+      <rect x="4" y="10" width="16" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+      <path d="M12 14.5v2.5" />
+    </>,
+  ),
+  terminos: sv(
+    <>
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+      <path d="M14 3v5h5" />
+      <path d="M9 13h6" />
+      <path d="M9 17h4" />
     </>,
   ),
   prensa: sv(

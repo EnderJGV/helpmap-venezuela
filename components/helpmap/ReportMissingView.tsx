@@ -1,15 +1,18 @@
 import { useState } from "react";
 import { ICON } from "./icons";
-import type { Strings } from "./data";
+import type { Lang, Strings } from "./data";
+import { PrivacyNotice } from "./PrivacyNotice";
 
 // Public "Reportar desaparecido" form (the "+" FAB). Owns its own form state — it's all
 // local to this overlay. Posts a lead to /api/reports; never appears on the public map.
 export function ReportMissingView({
   t,
+  lang,
   showToast,
   onClose,
 }: {
   t: Strings;
+  lang: Lang;
   showToast: (m: string) => void;
   onClose: () => void;
 }) {
@@ -121,6 +124,7 @@ export function ReportMissingView({
               </svg>
               {t.rmNote}
             </div>
+            <PrivacyNotice t={t} lang={lang} />
             <button className="btnp" onClick={submit} disabled={busy}>
               {busy ? t.contribSending : t.rmSubmit}
             </button>

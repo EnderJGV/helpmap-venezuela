@@ -3,6 +3,7 @@ import { ICON } from "./icons";
 import { compressImage } from "./uploadPhoto";
 import { enqueue, flushQueue, queueCount, type IntakeSubmission } from "./intakeQueue";
 import { ESTATUS_ORDER, SM, type Estatus, type Lang, type Location, type Sexo, type Strings } from "./data";
+import { PrivacyNotice } from "./PrivacyNotice";
 
 // Public "Aportar datos" intake form. Never writes the DB — it queues offline then flushes
 // to n8n (CLAUDE.md §7). Owns its own form state; the offline queue is module-level.
@@ -239,6 +240,7 @@ export function ReportView({
             </svg>
             {t.noteMinors}
           </div>
+          <PrivacyNotice t={t} lang={lang} />
           <button className="btnp" onClick={submit}>
             {t.submit}
           </button>

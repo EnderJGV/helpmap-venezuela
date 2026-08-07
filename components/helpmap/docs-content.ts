@@ -678,6 +678,452 @@ export const DOCS: DocPage[] = [
           },
         ],
       },
+      {
+        heading: { es: "La versión completa", en: "The full version", pt: "A versão completa" },
+        blocks: [
+          {
+            text: {
+              es: "Esta página es el resumen en lenguaje llano. La política de privacidad completa detalla quién es responsable, la base legal de cada tratamiento, con qué proveedores trabajamos, cuánto tiempo conservamos los datos y cómo pedir que corrijamos o retiremos un registro.",
+              en: "This page is the plain-language summary. The full privacy policy details who is responsible, the legal basis for each processing activity, which providers we work with, how long we keep data, and how to ask us to correct or take down a record.",
+              pt: "Esta página é o resumo em linguagem simples. A política de privacidade completa detalha quem é o responsável, a base legal de cada tratamento, com quais provedores trabalhamos, por quanto tempo guardamos os dados e como pedir que corrijamos ou retiremos um registro.",
+            },
+          },
+          {
+            links: [
+              { href: "/docs/politica-privacidad", label: { es: "Política de privacidad completa", en: "Full privacy policy", pt: "Política de privacidade completa" } },
+              { href: "/docs/terminos", label: { es: "Términos de uso", en: "Terms of use", pt: "Termos de uso" } },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+
+  // ------------------------------------------------- Política de privacidad (formal)
+  // The FORMAL policy. `privacidad` above stays as the plain-language summary a
+  // frightened family can read in 30 seconds; this is the layered, complete notice
+  // (controller, lawful basis, processors, retention, subject rights) that a
+  // regulator, funder or DPG reviewer needs. Keep the two consistent: if a rule
+  // changes here, change it there too.
+  {
+    slug: "politica-privacidad",
+    title: { es: "Política de privacidad", en: "Privacy policy", pt: "Política de privacidade" },
+    intro: {
+      es: "HelpMap trata datos de personas identificadas durante una emergencia, incluidos menores de edad y personas fallecidas. Esta política explica qué datos tratamos, con qué fundamento, con quién los compartimos, cuánto los conservamos y cómo ejercer tus derechos. Última actualización: agosto de 2026.",
+      en: "HelpMap processes data about identified people during an emergency, including minors and deceased persons. This policy explains what data we process, on what basis, who we share it with, how long we keep it and how to exercise your rights. Last updated: August 2026.",
+      pt: "O HelpMap trata dados de pessoas identificadas durante uma emergência, incluindo menores de idade e pessoas falecidas. Esta política explica quais dados tratamos, com que fundamento, com quem os compartilhamos, por quanto tempo os guardamos e como exercer seus direitos. Última atualização: agosto de 2026.",
+    },
+    sections: [
+      {
+        heading: { es: "1. Quién es responsable", en: "1. Who is responsible", pt: "1. Quem é o responsável" },
+        blocks: [
+          {
+            text: {
+              es: "HelpMap Venezuela es una iniciativa ciudadana sin fines de lucro desarrollada por el colectivo de voluntarios Tropical Sadness x Imágenes Nacionales, con base en Mérida, Venezuela. Actualmente operamos como colectivo de voluntarios; la constitución de una entidad jurídica formal está en curso.",
+              en: "HelpMap Venezuela is a non-profit citizen initiative built by the volunteer collective Tropical Sadness x Imágenes Nacionales, based in Mérida, Venezuela. We currently operate as a volunteer collective; the constitution of a formal legal entity is under way.",
+              pt: "O HelpMap Venezuela é uma iniciativa cidadã sem fins lucrativos desenvolvida pelo coletivo de voluntários Tropical Sadness x Imágenes Nacionales, com base em Mérida, Venezuela. Atualmente operamos como coletivo de voluntários; a constituição de uma entidade jurídica formal está em andamento.",
+            },
+          },
+          {
+            bullets: [
+              { es: "Responsable de protección de datos: Jorge Márquez (líder técnico).", en: "Data protection contact: Jorge Márquez (technical lead).", pt: "Responsável pela proteção de dados: Jorge Márquez (líder técnico)." },
+              { es: "Contacto: info@helpmapvzla.net", en: "Contact: info@helpmapvzla.net", pt: "Contato: info@helpmapvzla.net" },
+              { es: "Sitio: www.helpmapvzla.net", en: "Site: www.helpmapvzla.net", pt: "Site: www.helpmapvzla.net" },
+            ],
+          },
+        ],
+      },
+      {
+        heading: { es: "2. Qué datos tratamos y para qué", en: "2. What data we process and why", pt: "2. Quais dados tratamos e para quê" },
+        blocks: [
+          {
+            label: { es: "a) Personas localizadas en centros de salud, refugios o rescatadas", en: "a) People located at health centres, shelters, or rescued", pt: "a) Pessoas localizadas em centros de saúde, abrigos ou resgatadas" },
+            text: {
+              es: "Publicamos apellidos, nombres, cédula (solo personas adultas), edad, sexo, ubicación, estatus y, únicamente en personas adultas con registro verificado, una fotografía. La finalidad es una sola: que una familia pueda encontrar a un familiar durante una emergencia.",
+              en: "We publish surnames, names, national ID (adults only), age, sex, location, status and — only for adults with a verified record — a photograph. There is one purpose: enabling a family to find a relative during an emergency.",
+              pt: "Publicamos sobrenomes, nomes, documento (apenas pessoas adultas), idade, sexo, localização, status e, unicamente em pessoas adultas com registro verificado, uma fotografia. A finalidade é uma só: que uma família possa encontrar um familiar durante uma emergência.",
+            },
+          },
+          {
+            text: {
+              es: "Estos datos no los recoge la persona titular: nos llegan agregados desde centros de salud, personal médico y voluntarios en campo, y desde listados oficiales. Lo decimos con claridad porque es un hecho relevante: la persona listada normalmente no ha podido darnos su consentimiento, muchas veces porque está hospitalizada, incomunicada o es menor de edad. Por eso el tratamiento se limita al mínimo necesario para reunir familias y por eso cualquier persona puede pedir que retiremos su ficha (sección 8).",
+              en: "This data does not come from the data subject: it reaches us aggregated from health centres, medical staff and field volunteers, and from official lists. We say this plainly because it is materially relevant: the listed person has usually not been able to give us consent, often because they are hospitalised, unreachable or a minor. That is why processing is limited to the minimum needed to reunite families, and why anyone can ask us to take their record down (section 8).",
+              pt: "Estes dados não são coletados junto à pessoa titular: chegam até nós agregados a partir de centros de saúde, equipe médica e voluntários em campo, e de listas oficiais. Dizemos isso com clareza porque é um fato relevante: a pessoa listada normalmente não pôde nos dar seu consentimento, muitas vezes porque está hospitalizada, incomunicável ou é menor de idade. Por isso o tratamento se limita ao mínimo necessário para reunir famílias e por isso qualquer pessoa pode pedir que retiremos sua ficha (seção 8).",
+            },
+          },
+          {
+            label: { es: "b) Personas que nos escriben o colaboran", en: "b) People who write to us or contribute", pt: "b) Pessoas que nos escrevem ou colaboram" },
+            text: {
+              es: "Si reportas a una persona desaparecida, aportas datos o una foto sobre un registro, te postulas como voluntario o nos escribes, tratamos lo que nos envías: nombre, correo, teléfono, el texto de tu mensaje y las imágenes que adjuntes. La finalidad es atender esa solicitud concreta. En este caso sí hay consentimiento: nos lo das al enviar el formulario, después de leer el aviso que aparece en él.",
+              en: "If you report a missing person, contribute data or a photo about a record, apply as a volunteer or write to us, we process what you send: name, email, phone, the text of your message and any images you attach. The purpose is to handle that specific request. Here there is consent: you give it by submitting the form, after reading the notice shown on it.",
+              pt: "Se você reporta uma pessoa desaparecida, contribui com dados ou uma foto sobre um registro, se candidata como voluntário ou nos escreve, tratamos o que você envia: nome, e-mail, telefone, o texto da sua mensagem e as imagens que anexar. A finalidade é atender essa solicitação concreta. Neste caso há consentimento: você o dá ao enviar o formulário, depois de ler o aviso que aparece nele.",
+            },
+          },
+          {
+            text: {
+              es: "Nada de lo que envía el público se publica de forma automática. Todo pasa por un proceso de limpieza, deduplicación y verificación humana antes de llegar al mapa; un aporte con fotografía requiere además una confirmación explícita de una persona del equipo.",
+              en: "Nothing submitted by the public is published automatically. Everything goes through cleanup, deduplication and human verification before reaching the map; a contribution with a photograph additionally requires explicit confirmation by a member of the team.",
+              pt: "Nada do que o público envia é publicado automaticamente. Tudo passa por um processo de limpeza, deduplicação e verificação humana antes de chegar ao mapa; uma contribuição com fotografia exige ainda uma confirmação explícita de alguém da equipe.",
+            },
+          },
+        ],
+      },
+      {
+        heading: { es: "3. Base legal del tratamiento", en: "3. Legal basis for processing", pt: "3. Base legal do tratamento" },
+        blocks: [
+          {
+            text: {
+              es: "En Venezuela, el marco es constitucional: el artículo 60 protege la vida privada y la confidencialidad de los datos, y el artículo 28 reconoce el derecho de toda persona a acceder a los datos que existan sobre ella y a solicitar su rectificación o supresión. Para menores de edad se aplica además la LOPNNA.",
+              en: "In Venezuela the framework is constitutional: article 60 protects private life and the confidentiality of data, and article 28 recognises everyone's right to access data held about them and to request its rectification or deletion. For minors, the LOPNNA additionally applies.",
+              pt: "Na Venezuela, o marco é constitucional: o artigo 60 protege a vida privada e a confidencialidade dos dados, e o artigo 28 reconhece o direito de toda pessoa de acessar os dados que existam sobre ela e de solicitar sua retificação ou supressão. Para menores de idade aplica-se ainda a LOPNNA.",
+            },
+          },
+          {
+            text: {
+              es: "La plataforma está diseñada además conforme a los principios del Reglamento General de Protección de Datos europeo (RGPD), como estándar de referencia y porque HelpMap está pensada para replicarse en otros países. Bajo ese marco, las bases aplicables son:",
+              en: "The platform is additionally designed in line with the principles of the European General Data Protection Regulation (GDPR), as a reference standard and because HelpMap is designed to be replicated in other countries. Under that framework the applicable bases are:",
+              pt: "A plataforma também é desenhada conforme os princípios do Regulamento Geral de Proteção de Dados europeu (RGPD), como padrão de referência e porque o HelpMap foi pensado para ser replicado em outros países. Sob esse marco, as bases aplicáveis são:",
+            },
+          },
+          {
+            bullets: [
+              { es: "Interés vital de la persona titular y de terceros (art. 6.1.d) para los datos de localización de personas durante la emergencia.", en: "Vital interests of the data subject and of others (art. 6(1)(d)) for the location data of people during the emergency.", pt: "Interesse vital da pessoa titular e de terceiros (art. 6.1.d) para os dados de localização de pessoas durante a emergência." },
+              { es: "Para datos de salud y otras categorías especiales: interés vital cuando la persona no está en condiciones de consentir (art. 9.2.c) e interés público esencial en el contexto de una catástrofe (art. 9.2.g).", en: "For health data and other special categories: vital interests where the person is incapable of giving consent (art. 9(2)(c)) and substantial public interest in a disaster context (art. 9(2)(g)).", pt: "Para dados de saúde e outras categorias especiais: interesse vital quando a pessoa não está em condições de consentir (art. 9.2.c) e interesse público essencial no contexto de uma catástrofe (art. 9.2.g)." },
+              { es: "Consentimiento (art. 6.1.a) para quienes nos escriben, reportan, aportan o se postulan como voluntarios.", en: "Consent (art. 6(1)(a)) for those who write to us, report, contribute or apply as volunteers.", pt: "Consentimento (art. 6.1.a) para quem nos escreve, reporta, contribui ou se candidata como voluntário." },
+            ],
+          },
+          {
+            text: {
+              es: "No somos una entidad establecida en la Unión Europea y no hemos designado delegado de protección de datos ni representante del artículo 27: declaramos alineación con estos principios, no una certificación de cumplimiento.",
+              en: "We are not established in the European Union and have not appointed a data protection officer or an article 27 representative: we state alignment with these principles, not certified compliance.",
+              pt: "Não somos uma entidade estabelecida na União Europeia e não designamos encarregado de proteção de dados nem representante do artigo 27: declaramos alinhamento com esses princípios, não uma certificação de conformidade.",
+            },
+          },
+        ],
+      },
+      {
+        heading: { es: "4. Qué no publicamos nunca", en: "4. What we never publish", pt: "4. O que nunca publicamos" },
+        blocks: [
+          {
+            text: {
+              es: "Estas reglas no dependen de la buena voluntad de quien carga un dato: están impuestas en la propia base de datos, de modo que la aplicación pública no tiene forma técnica de mostrarlas aunque alguien lo intentara.",
+              en: "These rules do not depend on the good will of whoever enters a record: they are enforced in the database itself, so the public application has no technical way of displaying them even if someone tried.",
+              pt: "Estas regras não dependem da boa vontade de quem insere um dado: estão impostas no próprio banco de dados, de modo que o aplicativo público não tem forma técnica de exibi-las mesmo que alguém tentasse.",
+            },
+          },
+          {
+            bullets: [
+              { es: "El barrio o sector de procedencia de la persona. Origen más nombre más fotografía es un vector de riesgo directo.", en: "The person's home neighbourhood or area of origin. Home origin plus name plus photograph is a direct risk vector.", pt: "O bairro ou setor de procedência da pessoa. Origem mais nome mais fotografia é um vetor de risco direto." },
+              { es: "El servicio médico o sala en que se encuentra.", en: "The medical service or ward the person is in.", pt: "O serviço médico ou ala em que a pessoa se encontra." },
+              { es: "La cédula y la fotografía de menores de edad: nunca, en ninguna circunstancia.", en: "The national ID and the photograph of minors: never, under any circumstance.", pt: "O documento e a fotografia de menores de idade: nunca, em nenhuma circunstância." },
+              { es: "La fotografía de cualquier registro que no esté verificado.", en: "The photograph of any record that is not verified.", pt: "A fotografia de qualquer registro que não esteja verificado." },
+              { es: "El estatus de fallecido antes de estar verificado, y nunca presentado como un conteo de víctimas.", en: "Deceased status before it is verified, and never presented as a casualty count.", pt: "O status de falecido antes de estar verificado, e nunca apresentado como uma contagem de vítimas." },
+            ],
+          },
+          {
+            text: {
+              es: "El código de la aplicación es abierto y está bajo licencia MIT: puedes revisar en el repositorio cómo se filtran los datos antes de mostrarlos, en lugar de creernos. La configuración de la base de datos que impone estas reglas la publicamos bajo pedido, y estamos trabajando en incorporarla también al repositorio.",
+              en: "The application code is open and MIT-licensed: you can review in the repository how data is filtered before being displayed, instead of taking our word for it. The database configuration that enforces these rules is available on request, and we are working on adding it to the repository too.",
+              pt: "O código do aplicativo é aberto e está sob licença MIT: você pode revisar no repositório como os dados são filtrados antes de serem exibidos, em vez de acreditar em nós. A configuração do banco de dados que impõe estas regras publicamos sob pedido, e estamos trabalhando para incorporá-la também ao repositório.",
+            },
+          },
+          {
+            link: {
+              href: "https://github.com/GiorgyArmani/helpmap-venezuela",
+              label: { es: "Auditar el código en GitHub", en: "Audit the code on GitHub", pt: "Auditar o código no GitHub" },
+            },
+          },
+        ],
+      },
+      {
+        heading: { es: "5. Minimización y privacidad por diseño", en: "5. Minimisation and privacy by design", pt: "5. Minimização e privacidade por padrão" },
+        blocks: [
+          {
+            bullets: [
+              { es: "La aplicación pública no lee la tabla de personas: lee una vista filtrada que ya excluye los campos sensibles.", en: "The public application does not read the people table: it reads a filtered view that already excludes the sensitive fields.", pt: "O aplicativo público não lê a tabela de pessoas: lê uma visão filtrada que já exclui os campos sensíveis." },
+              { es: "La protección de menores se vuelve a aplicar en cada punto por el que entra un dato, no solo en la base.", en: "Minor protection is re-applied at every point where data enters, not only in the database.", pt: "A proteção de menores é reaplicada em cada ponto por onde entra um dado, não apenas no banco." },
+              { es: "La API pública de lectura excluye las fotografías por defecto: un listado masivo de rostros es un riesgo de reidentificación distinto al de consultar una ficha.", en: "The public read API excludes photographs by default: a bulk feed of faces is a re-identification risk of a different order than looking up one record.", pt: "A API pública de leitura exclui as fotografias por padrão: uma listagem massiva de rostos é um risco de reidentificação diferente de consultar uma ficha." },
+              { es: "Las búsquedas ocurren en tu dispositivo y no quedan registradas: no sabemos ni guardamos quién busca a quién.", en: "Searches happen on your device and are not logged: we neither know nor store who searches for whom.", pt: "As buscas acontecem no seu dispositivo e não ficam registradas: não sabemos nem guardamos quem procura quem." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: { es: "6. Proveedores y terceros", en: "6. Providers and third parties", pt: "6. Provedores e terceiros" },
+        blocks: [
+          {
+            text: {
+              es: "No vendemos datos, no los cedemos con fines comerciales y no hacemos publicidad. Para operar la plataforma usamos estos proveedores, que tratan datos por cuenta nuestra:",
+              en: "We do not sell data, do not transfer it for commercial purposes and do not run advertising. To operate the platform we use these providers, which process data on our behalf:",
+              pt: "Não vendemos dados, não os cedemos com fins comerciais e não fazemos publicidade. Para operar a plataforma usamos estes provedores, que tratam dados por nossa conta:",
+            },
+          },
+          {
+            bullets: [
+              { es: "Supabase — base de datos y almacenamiento de imágenes.", en: "Supabase — database and image storage.", pt: "Supabase — banco de dados e armazenamento de imagens." },
+              { es: "Vercel — alojamiento de la aplicación y analítica web sin cookies.", en: "Vercel — application hosting and cookieless web analytics.", pt: "Vercel — hospedagem do aplicativo e analítica web sem cookies." },
+              { es: "Google Sheets y n8n — recepción, limpieza y deduplicación de los datos antes de su verificación.", en: "Google Sheets and n8n — intake, cleanup and deduplication of data before verification.", pt: "Google Sheets e n8n — recepção, limpeza e deduplicação dos dados antes da verificação." },
+              { es: "Telegram — canal de recepción de listados desde el terreno.", en: "Telegram — intake channel for lists from the field.", pt: "Telegram — canal de recepção de listas do terreno." },
+              { es: "Servidor de correo propio en mail.helpmapvzla.net — envío de correos del equipo.", en: "Our own mail server at mail.helpmapvzla.net — team email delivery.", pt: "Servidor de e-mail próprio em mail.helpmapvzla.net — envio de e-mails da equipe." },
+              { es: "OpenStreetMap y Nominatim — mapas base y geolocalización de direcciones. Al cargar el mapa, tu navegador solicita las imágenes directamente a sus servidores.", en: "OpenStreetMap and Nominatim — base maps and address geocoding. When the map loads, your browser requests the tiles directly from their servers.", pt: "OpenStreetMap e Nominatim — mapas base e geolocalização de endereços. Ao carregar o mapa, seu navegador solicita as imagens diretamente aos servidores deles." },
+              { es: "USGS — datos sísmicos públicos de la capa de daños. No enviamos datos personales.", en: "USGS — public seismic data for the damage layer. We send no personal data.", pt: "USGS — dados sísmicos públicos da camada de danos. Não enviamos dados pessoais." },
+              { es: "AcopioVE — intercambio de información sobre refugios y puntos de acopio, bajo licencia CC BY 4.0. Son datos de lugares, no de personas.", en: "AcopioVE — exchange of information about shelters and donation points, under a CC BY 4.0 licence. This is data about places, not people.", pt: "AcopioVE — troca de informação sobre abrigos e pontos de coleta, sob licença CC BY 4.0. São dados de lugares, não de pessoas." },
+            ],
+          },
+          {
+            text: {
+              es: "Estos proveedores operan servidores fuera de Venezuela, por lo que hay transferencia internacional de datos. Los datos de personas localizadas son, además, públicos por diseño: el mapa existe para que cualquiera pueda consultarlo.",
+              en: "These providers operate servers outside Venezuela, so there is an international transfer of data. The data about located people is, moreover, public by design: the map exists so that anyone can consult it.",
+              pt: "Esses provedores operam servidores fora da Venezuela, portanto há transferência internacional de dados. Os dados de pessoas localizadas são, além disso, públicos por design: o mapa existe para que qualquer pessoa possa consultá-lo.",
+            },
+          },
+        ],
+      },
+      {
+        heading: { es: "7. Analítica y rastreo", en: "7. Analytics and tracking", pt: "7. Analítica e rastreamento" },
+        blocks: [
+          {
+            text: {
+              es: "Usamos Vercel Web Analytics, que no instala cookies ni recoge datos personales, solo cifras agregadas de uso. Además, antes de que cualquier evento salga de tu dispositivo, la aplicación borra el identificador de la ficha en las direcciones del tipo /p/<id>: sabemos cuántas fichas se consultaron, nunca cuáles. No usamos publicidad ni rastreadores de terceros.",
+              en: "We use Vercel Web Analytics, which sets no cookies and collects no personal data, only aggregate usage figures. In addition, before any event leaves your device, the application strips the record identifier from URLs of the form /p/<id>: we know how many records were viewed, never which ones. We use no advertising or third-party trackers.",
+              pt: "Usamos o Vercel Web Analytics, que não instala cookies nem coleta dados pessoais, apenas números agregados de uso. Além disso, antes de qualquer evento sair do seu dispositivo, o aplicativo apaga o identificador da ficha nos endereços do tipo /p/<id>: sabemos quantas fichas foram consultadas, nunca quais. Não usamos publicidade nem rastreadores de terceiros.",
+            },
+          },
+        ],
+      },
+      {
+        heading: { es: "8. Tus derechos y cómo ejercerlos", en: "8. Your rights and how to exercise them", pt: "8. Seus direitos e como exercê-los" },
+        blocks: [
+          {
+            text: {
+              es: "Puedes pedirnos acceder a los datos que tengamos sobre ti, corregirlos, retirarlos del mapa u oponerte a su publicación. Escríbenos a info@helpmapvzla.net indicando el nombre que aparece publicado y qué necesitas. La solicitud más frecuente —«quiero que borren a mi familiar del mapa»— la atendemos sin pedir explicaciones ni justificación.",
+              en: "You can ask us to access the data we hold about you, correct it, remove it from the map or object to its publication. Write to info@helpmapvzla.net stating the published name and what you need. The most common request — \"please take my relative off the map\" — is honoured without asking for reasons or justification.",
+              pt: "Você pode nos pedir acesso aos dados que temos sobre você, corrigi-los, retirá-los do mapa ou se opor à sua publicação. Escreva para info@helpmapvzla.net indicando o nome publicado e o que você precisa. A solicitação mais frequente — «quero que apaguem meu familiar do mapa» — é atendida sem pedir explicações nem justificativa.",
+            },
+          },
+          {
+            label: { es: "Cómo tramitamos la solicitud", en: "How we handle the request", pt: "Como tramitamos a solicitação" },
+            bullets: [
+              { es: "Verificamos de forma razonable que quien escribe es la persona titular o un familiar directo. No pedimos documentos por correo: contrastamos datos que solo esa persona o su familia conocerían. Es un equilibrio deliberado, porque exigir identificación formal en plena emergencia bloquearía a quien más lo necesita.", en: "We reasonably verify that the requester is the data subject or a direct relative. We do not ask for documents by email: we cross-check details only that person or their family would know. This is a deliberate balance — demanding formal ID in the middle of an emergency would block the people who need it most.", pt: "Verificamos de forma razoável que quem escreve é a pessoa titular ou um familiar direto. Não pedimos documentos por e-mail: conferimos dados que só essa pessoa ou sua família conheceriam. É um equilíbrio deliberado, porque exigir identificação formal em plena emergência bloquearia quem mais precisa." },
+              { es: "Respondemos en un plazo objetivo de 72 horas y ejecutamos el retiro tan pronto lo confirmamos. Somos un equipo de voluntarios: si tardamos más, insiste, no te estamos ignorando.", en: "We aim to respond within 72 hours and carry out the removal as soon as we confirm it. We are a volunteer team: if we take longer, write again — we are not ignoring you.", pt: "Respondemos em um prazo-alvo de 72 horas e executamos a retirada assim que confirmamos. Somos uma equipe de voluntários: se demorarmos mais, insista, não estamos ignorando você." },
+              { es: "Un retiro elimina la ficha de la aplicación pública, del mapa, de la API de lectura y de las páginas compartibles. Las imágenes que ya se hayan compartido en redes por otras personas están fuera de nuestro alcance técnico.", en: "A takedown removes the record from the public app, the map, the read API and the shareable pages. Images others have already shared on social networks are technically beyond our reach.", pt: "Uma retirada elimina a ficha do aplicativo público, do mapa, da API de leitura e das páginas compartilháveis. As imagens que outras pessoas já tenham compartilhado em redes estão fora do nosso alcance técnico." },
+              { es: "Registramos cada cambio en una bitácora interna inalterable, para que quede constancia de quién hizo qué y cuándo.", en: "We record every change in an append-only internal log, so there is a record of who did what and when.", pt: "Registramos cada mudança em um log interno inalterável, para que fique constando quem fez o quê e quando." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: { es: "9. Cuánto tiempo conservamos los datos", en: "9. How long we keep data", pt: "9. Por quanto tempo guardamos os dados" },
+        blocks: [
+          {
+            text: {
+              es: "Los datos de personas localizadas se publican mientras la respuesta a la emergencia esté activa, porque es entonces cuando sirven para reunir familias. Al cierre de la respuesta el equipo revisa el conjunto completo y retira la publicación, conservando solo cifras agregadas que no identifican a nadie. No fijamos un plazo en meses porque la duración de una emergencia no se conoce de antemano; sí nos comprometemos a que la publicación termine con ella y no se quede en línea por inercia.",
+              en: "Data about located people stays published while the emergency response is active, because that is when it serves to reunite families. When the response closes, the team reviews the full dataset and takes the publication down, keeping only aggregate figures that identify no one. We do not set a deadline in months because the duration of an emergency is not known in advance; we do commit that publication ends with it and does not stay online out of inertia.",
+              pt: "Os dados de pessoas localizadas ficam publicados enquanto a resposta à emergência estiver ativa, porque é então que servem para reunir famílias. No encerramento da resposta, a equipe revisa o conjunto completo e retira a publicação, guardando apenas números agregados que não identificam ninguém. Não fixamos um prazo em meses porque a duração de uma emergência não se conhece de antemão; comprometemo-nos, sim, a que a publicação termine com ela e não fique online por inércia.",
+            },
+          },
+          {
+            text: {
+              es: "Los mensajes, reportes y postulaciones se conservan mientras sean necesarios para atenderlos y para dejar constancia del proceso de verificación. Las fotografías aportadas que se rechazan no se publican en ningún momento: viven en un almacenamiento privado y se descartan.",
+              en: "Messages, reports and applications are kept as long as they are needed to handle them and to document the verification process. Contributed photographs that are rejected are never published at any point: they live in private storage and are discarded.",
+              pt: "As mensagens, reportes e candidaturas são guardados enquanto forem necessários para atendê-los e para registrar o processo de verificação. As fotografias contribuídas que são rejeitadas não são publicadas em momento algum: vivem em um armazenamento privado e são descartadas.",
+            },
+          },
+        ],
+      },
+      {
+        heading: { es: "10. Seguridad", en: "10. Security", pt: "10. Segurança" },
+        blocks: [
+          {
+            bullets: [
+              { es: "El acceso a los datos está restringido en la propia base mediante políticas por fila: una persona anónima no puede leer la tabla base, solo la vista pública ya filtrada. Lo comprobamos con un script de verificación que forma parte del repositorio.", en: "Access is restricted in the database itself through row-level policies: an anonymous visitor cannot read the base table, only the already-filtered public view. We verify this with a check script that is part of the repository.", pt: "O acesso aos dados é restrito no próprio banco por políticas por linha: uma pessoa anônima não pode ler a tabela base, apenas a visão pública já filtrada. Comprovamos isso com um script de verificação que faz parte do repositório." },
+              { es: "El equipo trabaja con roles diferenciados. Las personas voluntarias publican en directo porque están validadas, y su acceso es revocable en cualquier momento; borrar un registro o un centro queda reservado a administración.", en: "The team works with differentiated roles. Volunteers publish live because they are vetted, and their access is revocable at any time; deleting a record or a centre is reserved to administrators.", pt: "A equipe trabalha com papéis diferenciados. As pessoas voluntárias publicam ao vivo porque são validadas, e seu acesso é revogável a qualquer momento; apagar um registro ou um centro fica reservado à administração." },
+              { es: "Las fotografías aportadas por el público, mientras no se revisan, se guardan en un almacenamiento privado: no son accesibles por enlace directo ni siquiera conociéndolo.", en: "Photographs contributed by the public are held in private storage while unreviewed: they are not reachable by direct link, even knowing it.", pt: "As fotografias contribuídas pelo público, enquanto não são revisadas, ficam em um armazenamento privado: não são acessíveis por link direto nem mesmo conhecendo-o." },
+              { es: "Toda modificación queda registrada en una bitácora de solo escritura que el equipo consulta a diario.", en: "Every modification is recorded in an append-only log the team reviews daily.", pt: "Toda modificação fica registrada em um log somente de escrita que a equipe consulta diariamente." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: { es: "11. Menores de edad", en: "11. Minors", pt: "11. Menores de idade" },
+        blocks: [
+          {
+            text: {
+              es: "Un menor de edad nunca lleva cédula ni fotografía en HelpMap: se muestra «MENOR» y un avatar neutro. La regla está impuesta a nivel de base de datos y se vuelve a aplicar en cada punto de entrada, de manera que no depende de quién cargue el dato ni de que nadie se acuerde de aplicarla.",
+              en: "A minor never carries a national ID or a photograph in HelpMap: we show \"MENOR\" and a neutral avatar. The rule is enforced at the database layer and re-applied at every entry point, so it does not depend on who enters the data or on anyone remembering to apply it.",
+              pt: "Um menor de idade nunca leva documento nem fotografia no HelpMap: mostra-se «MENOR» e um avatar neutro. A regra é imposta no nível do banco de dados e é reaplicada em cada ponto de entrada, de modo que não depende de quem insere o dado nem de alguém lembrar de aplicá-la.",
+            },
+          },
+          {
+            text: {
+              es: "Esto responde al artículo 65 de la LOPNNA, que prohíbe exponer la imagen o los datos identificatorios de niños, niñas y adolescentes de forma que pueda perjudicarles, y al artículo 16 de la Convención sobre los Derechos del Niño.",
+              en: "This follows article 65 of the LOPNNA, which prohibits exposing the image or identifying data of children and adolescents in ways that may harm them, and article 16 of the Convention on the Rights of the Child.",
+              pt: "Isso responde ao artigo 65 da LOPNNA, que proíbe expor a imagem ou os dados identificatórios de crianças e adolescentes de forma que possa prejudicá-los, e ao artigo 16 da Convenção sobre os Direitos da Criança.",
+            },
+          },
+        ],
+      },
+      {
+        heading: { es: "12. Marco normativo y estándares", en: "12. Legal framework and standards", pt: "12. Marco normativo e padrões" },
+        blocks: [
+          {
+            bullets: [
+              { es: "Constitución de la República Bolivariana de Venezuela, artículos 28 y 60.", en: "Constitution of the Bolivarian Republic of Venezuela, articles 28 and 60.", pt: "Constituição da República Bolivariana da Venezuela, artigos 28 e 60." },
+              { es: "Ley Orgánica para la Protección de Niños, Niñas y Adolescentes (LOPNNA), artículo 65.", en: "Organic Law for the Protection of Children and Adolescents (LOPNNA), article 65.", pt: "Lei Orgânica para a Proteção de Crianças e Adolescentes (LOPNNA), artigo 65." },
+              { es: "Ley Especial contra los Delitos Informáticos (2001), artículos 20 a 22.", en: "Special Law against Computer Crimes (2001), articles 20 to 22.", pt: "Lei Especial contra os Delitos Informáticos (2001), artigos 20 a 22." },
+              { es: "Reglamento General de Protección de Datos (UE) 2016/679, como estándar de referencia.", en: "General Data Protection Regulation (EU) 2016/679, as a reference standard.", pt: "Regulamento Geral de Proteção de Dados (UE) 2016/679, como padrão de referência." },
+              { es: "Convención sobre los Derechos del Niño, artículo 16, y Principios de Naciones Unidas sobre protección de datos personales y privacidad (2018).", en: "Convention on the Rights of the Child, article 16, and United Nations Principles on Personal Data Protection and Privacy (2018).", pt: "Convenção sobre os Direitos da Criança, artigo 16, e Princípios das Nações Unidas sobre proteção de dados pessoais e privacidade (2018)." },
+              { es: "Manual del CICR sobre protección de datos en la acción humanitaria y directrices de responsabilidad de datos de OCHA.", en: "ICRC Handbook on Data Protection in Humanitarian Action and OCHA Data Responsibility Guidelines.", pt: "Manual do CICV sobre proteção de dados na ação humanitária e diretrizes de responsabilidade de dados da OCHA." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: { es: "13. Cambios y contacto", en: "13. Changes and contact", pt: "13. Mudanças e contato" },
+        blocks: [
+          {
+            text: {
+              es: "Si esta política cambia, actualizamos la fecha del encabezado. Para cualquier duda, solicitud o reclamo sobre el tratamiento de datos, escribe a info@helpmapvzla.net.",
+              en: "If this policy changes, we update the date in the header. For any question, request or complaint about data processing, write to info@helpmapvzla.net.",
+              pt: "Se esta política mudar, atualizamos a data do cabeçalho. Para qualquer dúvida, solicitação ou reclamação sobre o tratamento de dados, escreva para info@helpmapvzla.net.",
+            },
+          },
+          {
+            links: [
+              { href: "/docs/privacidad", label: { es: "Resumen en lenguaje llano", en: "Plain-language summary", pt: "Resumo em linguagem simples" } },
+              { href: "/docs/terminos", label: { es: "Términos de uso", en: "Terms of use", pt: "Termos de uso" } },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+
+  // ------------------------------------------------------------- Términos de uso
+  {
+    slug: "terminos",
+    title: { es: "Términos de uso", en: "Terms of use", pt: "Termos de uso" },
+    intro: {
+      es: "Condiciones de uso de HelpMap Venezuela. Son cortas a propósito: lo importante es para qué sirve esta herramienta y qué usos no vamos a tolerar. Última actualización: agosto de 2026.",
+      en: "Conditions of use for HelpMap Venezuela. They are deliberately short: what matters is what this tool is for and which uses we will not tolerate. Last updated: August 2026.",
+      pt: "Condições de uso do HelpMap Venezuela. São curtas de propósito: o importante é para que serve esta ferramenta e quais usos não vamos tolerar. Última atualização: agosto de 2026.",
+    },
+    sections: [
+      {
+        heading: { es: "1. Para qué existe HelpMap", en: "1. What HelpMap is for", pt: "1. Para que existe o HelpMap" },
+        blocks: [
+          {
+            text: {
+              es: "HelpMap es una herramienta gratuita y sin fines de lucro para que las familias encuentren a sus seres queridos tras una emergencia, y para visibilizar refugios, puntos de acopio e iniciativas ciudadanas donde se puede ayudar. No cobramos, no mostramos publicidad y no vendemos datos.",
+              en: "HelpMap is a free, non-profit tool for families to find their loved ones after an emergency, and to surface shelters, donation points and citizen initiatives where people can help. We do not charge, show advertising or sell data.",
+              pt: "O HelpMap é uma ferramenta gratuita e sem fins lucrativos para que as famílias encontrem seus entes queridos após uma emergência, e para dar visibilidade a abrigos, pontos de coleta e iniciativas cidadãs onde é possível ajudar. Não cobramos, não exibimos publicidade e não vendemos dados.",
+            },
+          },
+        ],
+      },
+      {
+        heading: { es: "2. La información es orientativa", en: "2. The information is indicative", pt: "2. A informação é orientativa" },
+        blocks: [
+          {
+            text: {
+              es: "Garantizamos la veracidad y la fecha del dato publicado: cada ficha verificada fue confirmada en campo con contactos en centros de salud, y cada ficha muestra cuándo se actualizó por última vez. Lo que no podemos garantizar es que la persona siga en ese centro en este momento: en una emergencia hay traslados constantes. Usa HelpMap como herramienta de búsqueda y contacto, no como un registro oficial, y confirma por teléfono antes de trasladarte.",
+              en: "We guarantee the truthfulness and the date of the published data: every verified record was confirmed in the field with contacts at health centres, and every record shows when it was last updated. What we cannot guarantee is that the person is still at that centre right now: in an emergency there are constant transfers. Use HelpMap as a search and contact tool, not as an official registry, and confirm by phone before travelling.",
+              pt: "Garantimos a veracidade e a data do dado publicado: cada ficha verificada foi confirmada em campo com contatos em centros de saúde, e cada ficha mostra quando foi atualizada pela última vez. O que não podemos garantir é que a pessoa siga naquele centro neste momento: em uma emergência há transferências constantes. Use o HelpMap como ferramenta de busca e contato, não como um registro oficial, e confirme por telefone antes de se deslocar.",
+            },
+          },
+          {
+            text: {
+              es: "Los registros sin insignia de verificación son información en proceso de confirmación y deben leerse como tal. La insignia verde indica que ese registro concreto fue verificado.",
+              en: "Records without a verification badge are information still being confirmed and should be read as such. The green badge indicates that that specific record was verified.",
+              pt: "Os registros sem selo de verificação são informação em processo de confirmação e devem ser lidos como tal. O selo verde indica que aquele registro concreto foi verificado.",
+            },
+          },
+        ],
+      },
+      {
+        heading: { es: "3. Usos prohibidos", en: "3. Prohibited uses", pt: "3. Usos proibidos" },
+        blocks: [
+          {
+            text: {
+              es: "Esta base de datos existe para reunir familias. Cualquier uso que la convierta en una herramienta contra las personas listadas está prohibido y, en varios casos, es delito bajo la Ley Especial contra los Delitos Informáticos.",
+              en: "This database exists to reunite families. Any use that turns it into a tool against the people listed is prohibited and, in several cases, is a criminal offence under the Special Law against Computer Crimes.",
+              pt: "Este banco de dados existe para reunir famílias. Qualquer uso que o transforme em uma ferramenta contra as pessoas listadas é proibido e, em vários casos, é crime sob a Lei Especial contra os Delitos Informáticos.",
+            },
+          },
+          {
+            bullets: [
+              { es: "Contactar a familias para estafas, extorsiones, cobros o falsas promesas de ayuda.", en: "Contacting families for scams, extortion, charges or false promises of help.", pt: "Contatar famílias para golpes, extorsões, cobranças ou falsas promessas de ajuda." },
+              { es: "Recolectar datos de forma masiva para reidentificar, perfilar o localizar personas fuera del propósito de reunificación.", en: "Bulk-collecting data to re-identify, profile or locate people outside the reunification purpose.", pt: "Coletar dados de forma massiva para reidentificar, perfilar ou localizar pessoas fora do propósito de reunificação." },
+              { es: "Revender los datos o incorporarlos a productos comerciales.", en: "Reselling the data or incorporating it into commercial products.", pt: "Revender os dados ou incorporá-los a produtos comerciais." },
+              { es: "Publicar información falsa, duplicada o intencionalmente engañosa a través de los formularios.", en: "Submitting false, duplicate or intentionally misleading information through the forms.", pt: "Publicar informação falsa, duplicada ou intencionalmente enganosa através dos formulários." },
+              { es: "Usar los datos de personas fallecidas para construir conteos de víctimas o material sensacionalista.", en: "Using data about deceased people to build casualty counts or sensationalist material.", pt: "Usar os dados de pessoas falecidas para construir contagens de vítimas ou material sensacionalista." },
+              { es: "Intentar acceder a los campos administrativos, al panel del equipo o a la base de datos por fuera de la aplicación pública.", en: "Attempting to access admin fields, the team panel or the database outside the public application.", pt: "Tentar acessar os campos administrativos, o painel da equipe ou o banco de dados fora do aplicativo público." },
+            ],
+          },
+          {
+            text: {
+              es: "Podemos limitar el acceso, revocar credenciales de voluntariado y denunciar ante las autoridades competentes cualquier uso de este tipo. El uso de la API pública de lectura está sujeto a estas mismas condiciones y a límites de frecuencia por dirección IP.",
+              en: "We may limit access, revoke volunteer credentials and report any such use to the competent authorities. Use of the public read API is subject to these same conditions and to per-IP rate limits.",
+              pt: "Podemos limitar o acesso, revogar credenciais de voluntariado e denunciar às autoridades competentes qualquer uso desse tipo. O uso da API pública de leitura está sujeito a estas mesmas condições e a limites de frequência por endereço IP.",
+            },
+          },
+        ],
+      },
+      {
+        heading: { es: "4. Lo que envías", en: "4. What you submit", pt: "4. O que você envia" },
+        blocks: [
+          {
+            text: {
+              es: "Al enviar un reporte, un aporte o una fotografía declaras que la información es veraz a tu leal saber y entender y que tienes motivo legítimo para compartirla. Nada de lo que envías se publica automáticamente: pasa por verificación humana y podemos rechazarlo. Nunca publicaremos la fotografía de un menor de edad, aunque nos la envíes.",
+              en: "By submitting a report, a contribution or a photograph you state that the information is truthful to the best of your knowledge and that you have a legitimate reason to share it. Nothing you submit is published automatically: it goes through human verification and we may reject it. We will never publish a photograph of a minor, even if you send us one.",
+              pt: "Ao enviar um reporte, uma contribuição ou uma fotografia, você declara que a informação é verdadeira segundo seu leal saber e entender e que tem motivo legítimo para compartilhá-la. Nada do que você envia é publicado automaticamente: passa por verificação humana e podemos rejeitá-lo. Nunca publicaremos a fotografia de um menor de idade, mesmo que você a envie.",
+            },
+          },
+        ],
+      },
+      {
+        heading: { es: "5. Licencias y reutilización", en: "5. Licences and reuse", pt: "5. Licenças e reutilização" },
+        blocks: [
+          {
+            bullets: [
+              { es: "El código de HelpMap es abierto, bajo licencia MIT: puedes leerlo, auditarlo, reutilizarlo y desplegarlo en tu país.", en: "HelpMap's code is open, under the MIT licence: you can read, audit, reuse and deploy it in your country.", pt: "O código do HelpMap é aberto, sob licença MIT: você pode lê-lo, auditá-lo, reutilizá-lo e implantá-lo no seu país." },
+              { es: "Los datos de refugios y puntos de acopio provienen en parte de AcopioVE, bajo licencia CC BY 4.0: si los reutilizas, debes atribuirlos a acopiove.org.", en: "Shelter and donation-point data comes in part from AcopioVE, under a CC BY 4.0 licence: if you reuse it, you must attribute it to acopiove.org.", pt: "Os dados de abrigos e pontos de coleta vêm em parte do AcopioVE, sob licença CC BY 4.0: se você os reutilizar, deve atribuí-los a acopiove.org." },
+              { es: "Los mapas base son de OpenStreetMap y sus colaboradores, bajo licencia ODbL.", en: "Base maps are by OpenStreetMap and its contributors, under the ODbL licence.", pt: "Os mapas base são do OpenStreetMap e seus colaboradores, sob licença ODbL." },
+              { es: "Los datos de personas no se licencian para reutilización: son datos personales sensibles publicados con una finalidad concreta y acotada.", en: "Data about people is not licensed for reuse: it is sensitive personal data published for one specific, bounded purpose.", pt: "Os dados de pessoas não são licenciados para reutilização: são dados pessoais sensíveis publicados com uma finalidade concreta e delimitada." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: { es: "6. Sin garantías y disponibilidad", en: "6. No warranty and availability", pt: "6. Sem garantias e disponibilidade" },
+        blocks: [
+          {
+            text: {
+              es: "HelpMap se ofrece «tal cual», construido por voluntarios en medio de una emergencia y con recursos mínimos. Hacemos todo lo posible por mantenerlo en línea y actualizado, pero no podemos garantizar disponibilidad continua ni asumir responsabilidad por decisiones tomadas únicamente a partir de la información publicada. Durante los mantenimientos retiramos datos para reverificarlos y lo avisamos con un aviso visible en la aplicación.",
+              en: "HelpMap is offered \"as is\", built by volunteers in the middle of an emergency and with minimal resources. We do everything we can to keep it online and up to date, but we cannot guarantee continuous availability or accept liability for decisions taken solely on the basis of the published information. During maintenance we pull data down to re-verify it, and we say so with a visible notice in the app.",
+              pt: "O HelpMap é oferecido «como está», construído por voluntários em meio a uma emergência e com recursos mínimos. Fazemos todo o possível para mantê-lo online e atualizado, mas não podemos garantir disponibilidade contínua nem assumir responsabilidade por decisões tomadas unicamente a partir da informação publicada. Durante as manutenções retiramos dados para reverificá-los e avisamos com um aviso visível no aplicativo.",
+            },
+          },
+        ],
+      },
+      {
+        heading: { es: "7. Ley aplicable y contacto", en: "7. Applicable law and contact", pt: "7. Lei aplicável e contato" },
+        blocks: [
+          {
+            text: {
+              es: "Estos términos se rigen por las leyes de la República Bolivariana de Venezuela. Para dudas, reclamos o solicitudes sobre tus datos, escribe a info@helpmapvzla.net.",
+              en: "These terms are governed by the laws of the Bolivarian Republic of Venezuela. For questions, complaints or requests about your data, write to info@helpmapvzla.net.",
+              pt: "Estes termos são regidos pelas leis da República Bolivariana da Venezuela. Para dúvidas, reclamações ou solicitações sobre seus dados, escreva para info@helpmapvzla.net.",
+            },
+          },
+          {
+            links: [
+              { href: "/docs/politica-privacidad", label: { es: "Política de privacidad", en: "Privacy policy", pt: "Política de privacidade" } },
+              { href: "https://github.com/GiorgyArmani/helpmap-venezuela", label: { es: "Código en GitHub (MIT)", en: "Code on GitHub (MIT)", pt: "Código no GitHub (MIT)" } },
+            ],
+          },
+        ],
+      },
     ],
   },
 

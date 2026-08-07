@@ -1,17 +1,20 @@
 import { useState } from "react";
 import { ICON } from "./icons";
 import { compressImage, uploadContributionPhoto } from "./uploadPhoto";
-import type { PatientPublic, Strings } from "./data";
+import type { Lang, PatientPublic, Strings } from "./data";
+import { PrivacyNotice } from "./PrivacyNotice";
 
 // Public "Aportar foto / info" form → contributions moderation queue. Owns its own form
 // state. Minors never carry a photo (§2). Back/close return to the person's detail.
 export function ContributeView({
   t,
+  lang,
   patient,
   showToast,
   onClose,
 }: {
   t: Strings;
+  lang: Lang;
   patient: PatientPublic;
   showToast: (m: string) => void;
   onClose: () => void;
@@ -144,6 +147,7 @@ export function ContributeView({
               </svg>
               {t.contribNote}
             </div>
+            <PrivacyNotice t={t} lang={lang} />
             <button className="btnp" onClick={submit} disabled={busy}>
               {busy ? t.contribSending : t.contribSend}
             </button>

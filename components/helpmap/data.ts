@@ -391,6 +391,11 @@ export interface Strings {
   iniInfo: string; iniAbout: string; iniHelpWays: string; iniNoNeeds: string; iniSocial: string;
   iniEditTitle: string; f_iniCategoria: string; f_iniCategoriaHint: string; f_iniDesc: string;
   f_iniAyuda: string; f_iniAyudaHint: string; f_iniSocial: string;
+  // Notice at the point of collection, shown on every public form that takes
+  // personal data. Plain text + a link to the policy — deliberately NOT a blocking
+  // checkbox: a consent gate in front of a family reporting a missing relative is
+  // the wrong trade, and consent isn't the lawful basis for the reunification data.
+  privacyNotice: string; privacyLinkLabel: string;
 }
 
 export const T: Record<Lang, Strings> = {
@@ -738,6 +743,9 @@ export const T: Record<Lang, Strings> = {
     f_iniAyuda: "Cómo puede ayudar la gente",
     f_iniAyudaHint: "Marca todas las formas de apoyo que reciben. Aparecen como opciones en la ficha.",
     f_iniSocial: "Enlace público (grupo, Instagram, formulario)",
+    privacyNotice:
+      "Usamos lo que envías solo para atender esta solicitud y verificar la información. No vendemos datos ni publicamos fotos de menores. Puedes pedirnos que corrijamos o retiremos un registro escribiendo a info@helpmapvzla.net.",
+    privacyLinkLabel: "Política de privacidad",
     refNeedBar: "{n} centros necesitan ayuda",
     refListTitle: "Refugios, acopios e iniciativas · cómo colaborar",
     refListSub: "Necesidades reportadas por refugios, puntos de acopio e iniciativas civiles. Colabora como puedas, donde puedas: acércales lo que necesitan, o comparte para que llegue a más gente.",
@@ -1091,6 +1099,9 @@ export const T: Record<Lang, Strings> = {
     f_iniAyuda: "How people can help",
     f_iniAyudaHint: "Tick every kind of support they accept. These show up as options on the card.",
     f_iniSocial: "Public link (group, Instagram, form)",
+    privacyNotice:
+      "We use what you send only to handle this request and verify the information. We don't sell data or publish photos of minors. You can ask us to correct or take down a record by writing to info@helpmapvzla.net.",
+    privacyLinkLabel: "Privacy policy",
     refNeedBar: "{n} centers need help",
     refListTitle: "Shelters, donation points & initiatives · how to help",
     refListSub: "Needs reported by shelters, donation points and civic initiatives. Help however you can, wherever you can: bring them what they need, or share so it reaches more people.",
@@ -1444,6 +1455,9 @@ export const T: Record<Lang, Strings> = {
     f_iniAyuda: "Como as pessoas podem ajudar",
     f_iniAyudaHint: "Marque todas as formas de apoio que recebem. Aparecem como opções na ficha.",
     f_iniSocial: "Link público (grupo, Instagram, formulário)",
+    privacyNotice:
+      "Usamos o que você envia apenas para atender esta solicitação e verificar a informação. Não vendemos dados nem publicamos fotos de menores. Você pode pedir que corrijamos ou retiremos um registro escrevendo para info@helpmapvzla.net.",
+    privacyLinkLabel: "Política de privacidade",
     refNeedBar: "{n} centros precisam de ajuda",
     refListTitle: "Abrigos, arrecadação e iniciativas · como colaborar",
     refListSub: "Necessidades reportadas por abrigos, pontos de arrecadação e iniciativas civis. Colabore como puder, onde puder: leve o que precisam, ou compartilhe para alcançar mais gente.",
