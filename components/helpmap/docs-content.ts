@@ -1082,7 +1082,28 @@ export const DOCS: DocPage[] = [
         ],
       },
       {
-        heading: { es: "5. Licencias y reutilización", en: "5. Licences and reuse", pt: "5. Licenças e reutilização" },
+        heading: { es: "5. Cuentas de voluntariado", en: "5. Volunteer accounts", pt: "5. Contas de voluntariado" },
+        blocks: [
+          {
+            text: {
+              es: "Buscar a una persona en HelpMap no requiere cuenta, registro ni edad mínima: la aplicación pública está abierta a cualquiera. Una cuenta de voluntariado es otra cosa, porque permite publicar en vivo información sobre otras personas, y por eso se otorga solo a quienes el equipo verifica.",
+              en: "Searching for someone on HelpMap requires no account, no registration and no minimum age: the public application is open to anyone. A volunteer account is a different matter, because it allows publishing information about other people live, and is therefore granted only to people the team has vetted.",
+              pt: "Buscar uma pessoa no HelpMap não exige conta, cadastro nem idade mínima: o aplicativo público está aberto a qualquer pessoa. Uma conta de voluntariado é outra coisa, porque permite publicar ao vivo informação sobre outras pessoas, e por isso é concedida apenas a quem a equipe verifica.",
+            },
+          },
+          {
+            bullets: [
+              { es: "Debes ser mayor de 18 años para solicitar una cuenta de voluntariado. Al enviar la solicitud lo declaras expresamente.", en: "You must be 18 or older to request a volunteer account. You declare this expressly when you submit the application.", pt: "Você deve ter 18 anos ou mais para solicitar uma conta de voluntariado. Ao enviar a solicitação, você declara isso expressamente." },
+              { es: "Cada solicitud la revisa y aprueba una persona administradora. El acceso es revocable en cualquier momento y sin previo aviso.", en: "Every application is reviewed and approved by an administrator. Access is revocable at any time and without prior notice.", pt: "Cada solicitação é revisada e aprovada por uma pessoa administradora. O acesso é revogável a qualquer momento e sem aviso prévio." },
+              { es: "Lo que publicas se ve de inmediato: no hay una revisión previa que te corrija. Por eso el acceso se otorga con criterio y se revoca sin discusión ante un uso indebido.", en: "What you publish is visible immediately: there is no prior review to catch a mistake. That is why access is granted carefully and revoked without discussion in case of misuse.", pt: "O que você publica fica visível de imediato: não há revisão prévia que corrija um erro. Por isso o acesso é concedido com critério e revogado sem discussão diante de uso indevido." },
+              { es: "Tu cuenta es personal y no se comparte. Cada acción queda registrada en una bitácora inalterable junto con tu identidad.", en: "Your account is personal and is not shared. Every action is recorded in an immutable log along with your identity.", pt: "Sua conta é pessoal e não se compartilha. Cada ação fica registrada em um log inalterável junto com sua identidade." },
+              { es: "Puedes pedir que cerremos tu cuenta cuando quieras escribiendo a info@helpmapvzla.net.", en: "You can ask us to close your account at any time by writing to info@helpmapvzla.net.", pt: "Você pode pedir que fechemos sua conta quando quiser escrevendo para info@helpmapvzla.net." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: { es: "6. Licencias y reutilización", en: "6. Licences and reuse", pt: "6. Licenças e reutilização" },
         blocks: [
           {
             bullets: [
@@ -1095,7 +1116,7 @@ export const DOCS: DocPage[] = [
         ],
       },
       {
-        heading: { es: "6. Sin garantías y disponibilidad", en: "6. No warranty and availability", pt: "6. Sem garantias e disponibilidade" },
+        heading: { es: "7. Sin garantías y disponibilidad", en: "7. No warranty and availability", pt: "7. Sem garantias e disponibilidade" },
         blocks: [
           {
             text: {
@@ -1107,7 +1128,7 @@ export const DOCS: DocPage[] = [
         ],
       },
       {
-        heading: { es: "7. Ley aplicable y contacto", en: "7. Applicable law and contact", pt: "7. Lei aplicável e contato" },
+        heading: { es: "8. Ley aplicable y contacto", en: "8. Applicable law and contact", pt: "8. Lei aplicável e contato" },
         blocks: [
           {
             text: {

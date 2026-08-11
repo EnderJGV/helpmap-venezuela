@@ -380,6 +380,11 @@ export interface Strings {
   volRequests: string; volReqNone: string; volApprove: string; volReject: string;
   volApproved: string; volApprovedNoMail: string; volRejected: string; volReqReviewNote: string;
   volSignupPass: string; volSignupPassHint: string; volPassShort: string; volEmailTaken: string;
+  // Password found in a public breach corpus (HIBP k-anonymity check, server-side).
+  volPassPwned: string;
+  // Age declaration on the volunteer application. A staff account grants live-publish over
+  // other people's records, so it is 18+ (Terms §5). Using the app to SEARCH has no age gate.
+  volAge18: string; volAge18Hint: string; volAge18Req: string;
   volReqWhy: string;
   fabCta: string;
   menuReportTitle: string; menuReportSub: string; menuContribTitle: string; menuContribSub: string;
@@ -695,8 +700,12 @@ export const T: Record<Lang, Strings> = {
     volRejected: "Solicitud rechazada",
     volReqReviewNote: "Solicitudes públicas de voluntariado. La cuenta ya existe (sin acceso); al aprobar se le activa el rol. Rechazar elimina la cuenta.",
     volSignupPass: "Crea tu contraseña",
-    volSignupPassHint: "Mínimo 6 caracteres. La usarás para entrar una vez aprobada tu solicitud.",
-    volPassShort: "La contraseña debe tener al menos 6 caracteres.",
+    volSignupPassHint: "Mínimo {n} caracteres. Usa una frase fácil de recordar, como \"mi perro come arroz\". La usarás para entrar una vez aprobada tu solicitud.",
+    volPassShort: "La contraseña debe tener al menos {n} caracteres. Una frase corta funciona bien.",
+    volPassPwned: "Esa contraseña aparece en filtraciones públicas de datos. Elige otra distinta.",
+    volAge18: "Confirmo que tengo 18 años o más.",
+    volAge18Hint: "Una cuenta de voluntariado permite publicar información sobre otras personas, por eso pedimos ser mayor de edad. Buscar a alguien en la aplicación no requiere cuenta ni edad mínima.",
+    volAge18Req: "Debes confirmar que tienes 18 años o más para solicitar una cuenta.",
     volEmailTaken: "Ese correo ya está registrado.",
     volReqWhy: "Por qué darle acceso / sus fuentes",
     fabCta: "Colaborar",
@@ -1068,8 +1077,12 @@ export const T: Record<Lang, Strings> = {
     volRejected: "Application rejected",
     volReqReviewNote: "Public volunteer applications. The account already exists (no access); approving grants the role. Rejecting deletes the account.",
     volSignupPass: "Create your password",
-    volSignupPassHint: "At least 6 characters. You'll use it to sign in once your application is approved.",
-    volPassShort: "Password must be at least 6 characters.",
+    volSignupPassHint: "At least {n} characters. Use a phrase you can remember, like \"my dog eats rice\". You'll use it to sign in once your application is approved.",
+    volPassShort: "Password must be at least {n} characters. A short phrase works well.",
+    volPassPwned: "That password appears in public data breaches. Please choose a different one.",
+    volAge18: "I confirm that I am 18 or older.",
+    volAge18Hint: "A volunteer account allows publishing information about other people, which is why we ask you to be of age. Searching for someone in the app requires no account and has no minimum age.",
+    volAge18Req: "You must confirm that you are 18 or older to request an account.",
     volEmailTaken: "That email is already registered.",
     volReqWhy: "Why grant access / their sources",
     fabCta: "Contribute",
@@ -1441,8 +1454,12 @@ export const T: Record<Lang, Strings> = {
     volRejected: "Solicitação rejeitada",
     volReqReviewNote: "Solicitações públicas de voluntariado. A conta já existe (sem acesso); ao aprovar, o papel é ativado. Rejeitar exclui a conta.",
     volSignupPass: "Crie sua senha",
-    volSignupPassHint: "Mínimo de 6 caracteres. Você a usará para entrar assim que sua solicitação for aprovada.",
-    volPassShort: "A senha deve ter pelo menos 6 caracteres.",
+    volSignupPassHint: "Mínimo de {n} caracteres. Use uma frase fácil de lembrar, como \"meu cachorro come arroz\". Você a usará para entrar assim que sua solicitação for aprovada.",
+    volPassShort: "A senha deve ter pelo menos {n} caracteres. Uma frase curta funciona bem.",
+    volPassPwned: "Essa senha aparece em vazamentos públicos de dados. Escolha outra.",
+    volAge18: "Confirmo que tenho 18 anos ou mais.",
+    volAge18Hint: "Uma conta de voluntariado permite publicar informação sobre outras pessoas, por isso pedimos que você seja maior de idade. Buscar alguém no aplicativo não exige conta nem idade mínima.",
+    volAge18Req: "Você deve confirmar que tem 18 anos ou mais para solicitar uma conta.",
     volEmailTaken: "Esse e-mail já está registrado.",
     volReqWhy: "Por que conceder acesso / suas fontes",
     fabCta: "Colaborar",

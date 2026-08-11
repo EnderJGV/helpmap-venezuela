@@ -3,6 +3,8 @@ import { cookies } from "next/headers";
 import { createClient } from "@/utils/supabase/server";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { sendVolunteerWelcome } from "@/lib/email";
+import { passwordTooShort } from "@/lib/password";
+import { isPwnedPassword } from "@/lib/passwordBreach";
 
 // Admin-only API to manage volunteer accounts + applications.
 //   POST   { email, password }        → create auth user + admin_users(role='volunteer'), email welcome
@@ -61,8 +63,13 @@ export async function POST(request: Request) {
   }
   const email = (body.email || "").trim().toLowerCase();
   const password = body.password || "";
-  if (!email || !password || password.length < 6) {
+  // Same floor as self-signup: an admin-issued temporary password grants the same
+  // live-publish capability, so it cannot be the weak door into the same building.
+  if (!email || passwordTooShort(password)) {
     return NextResponse.json({ error: "invalid_input" }, { status: 422 });
+  }
+  if (await isPwnedPassword(password)) {
+    return NextResponse.json({ error: "pwned_password" }, { status: 422 });
   }
 
   const admin = createAdminClient();

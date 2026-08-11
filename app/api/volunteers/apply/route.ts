@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "@/utils/supabase/admin";
 import { clientIp, rateLimit } from "@/lib/rateLimit";
 import { cleanName, cleanText } from "@/lib/sanitize";
+import { passwordTooShort } from "@/lib/password";
+import { isPwnedPassword } from "@/lib/passwordBreach";
 import { sendVolunteerApplicationEmail } from "@/lib/email";
 
 // Public volunteer self-signup. The applicant chooses their OWN password here; we create a
@@ -69,7 +71,18 @@ export async function POST(request: Request) {
 
   if (!isEmail(email)) return NextResponse.json({ error: "invalid_email" }, { status: 422 });
   if (!nombre) return NextResponse.json({ error: "missing_name" }, { status: 422 });
-  if (password.length < 6) return NextResponse.json({ error: "weak_password" }, { status: 422 });
+  // Terms §5: a volunteer account grants live-publish over other people's records, so it is
+  // 18+. Checked here as well as in the form because the checkbox is trivially bypassed. The
+  // declaration is required, not stored — adding a column would need a migration, and the
+  // approval step is a human who knows the applicant's role either way.
+  if (body.mayor_edad !== true) return NextResponse.json({ error: "age_required" }, { status: 422 });
+  // Authoritative check: the client-side one is UX only and is trivially bypassed.
+  if (passwordTooShort(password)) return NextResponse.json({ error: "weak_password" }, { status: 422 });
+  // A long password that already appears in a public breach corpus is still a bad
+  // password. Checked server-side only, k-anonymously, and fails open (lib/passwordBreach).
+  if (await isPwnedPassword(password)) {
+    return NextResponse.json({ error: "pwned_password" }, { status: 422 });
+  }
 
   const admin = createAdminClient();
 

@@ -10,6 +10,23 @@ than in an ordinary open-source project. Please read them before opening a pull 
 
 ---
 
+## 0. Code of Conduct
+
+Participation in this project is governed by our
+**[Code of Conduct](./CODE_OF_CONDUCT.md)** ([versión en español](./CODE_OF_CONDUCT.es.md)).
+It applies to issues, pull requests, reviews and any other project space.
+
+Beyond the usual expectations of respect, it carries rules written for what this project actually
+holds: never publish real personal data in an issue, pull request or screenshot; never weaken a
+privacy protection for convenience; treat records of deceased people with dignity. Using the
+project or its data to contact, profile or investigate the people listed in it results in
+immediate and permanent exclusion.
+
+**Report unacceptable behaviour to info@helpmapvzla.net.** Reports are handled promptly, and the
+privacy of whoever reports an incident is protected.
+
+---
+
 ## 1. Licensing of contributions
 
 **This project is licensed under the [MIT License](./LICENSE). All contributions are accepted
@@ -162,6 +179,13 @@ subject line so it is triaged first.
 
 ## Resumen en español
 
+- **Código de Conducta.** Participar en este proyecto implica aceptar el
+  [Código de Conducta](./CODE_OF_CONDUCT.es.md), que aplica a issues, pull requests y cualquier
+  otro espacio del proyecto. Incluye reglas escritas para lo que este proyecto realmente maneja:
+  nunca publiques datos personales reales en un issue, un pull request o una captura de pantalla,
+  y nunca debilites una protección de privacidad por comodidad. Usar el proyecto o sus datos para
+  contactar o perseguir a las personas listadas implica exclusión inmediata y permanente. Para
+  reportar una conducta inaceptable, escribe a **info@helpmapvzla.net**.
 - **Licencia.** Todo aporte a este repositorio se licencia bajo la misma **Licencia MIT** del
   proyecto. No hay que firmar un acuerdo aparte: al enviar un pull request aceptas esos términos
   y declaras que tienes derecho a otorgar esa licencia.

@@ -13,6 +13,18 @@ En un contexto donde la información oficial puede ser escasa, lenta o contradic
 
 Construido con [Next.js](https://nextjs.org) (App Router) y [Supabase](https://supabase.com) como backend.
 
+## Comunidad y contribuciones
+
+| Documento | Para qué |
+| --- | --- |
+| [Código de Conducta](./CODE_OF_CONDUCT.es.md) ([EN](./CODE_OF_CONDUCT.md)) | Cómo nos tratamos y qué conductas no se aceptan. Aplica a issues, pull requests y cualquier espacio del proyecto. Incluye reglas propias de un proyecto que maneja datos de personas en emergencia. |
+| [Guía de contribución](./CONTRIBUTING.md) | Licencia de los aportes, firma de commits, dependencias y las **reglas de privacidad que no son negociables**. |
+| [Política de seguridad](./SECURITY.md) | Cómo reportar en privado una vulnerabilidad. **No abras un issue público.** |
+| [Términos de uso](https://www.helpmapvzla.net/docs/terminos) y [Política de privacidad](https://www.helpmapvzla.net/docs/politica-privacidad) | Usos prohibidos, derechos de las personas listadas y cómo pedir el retiro de una ficha. |
+
+Para reportar una conducta inaceptable, un problema de privacidad o una vulnerabilidad, escribe a
+**info@helpmapvzla.net**.
+
 ## Requisitos
 
 - Node.js 20+

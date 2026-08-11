@@ -267,6 +267,14 @@ body{margin:0;background:#fff}
 .note svg{width:16px;height:16px;flex:0 0 auto;color:var(--mut);margin-top:1px}
 /* Collection notice on the public forms (PrivacyNotice.tsx). */
 .note-link{color:var(--brand,#2563eb);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+/* Age declaration on the volunteer application (Terms §5: a staff account is 18+). The only
+   checkbox in the app on purpose: the public forms deliberately use a plain-text privacy
+   notice instead of a consent gate, but this one is a declaration required for privileged
+   access, not a hurdle in front of a family in an emergency. */
+.fcheck{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.fcheck input{flex:0 0 auto;width:18px;height:18px;margin:1px 0 0;accent-color:var(--brand,#2563eb);cursor:pointer}
+.fcheck-tx{display:flex;flex-direction:column;gap:4px}
+.fcheck-l{font-size:0.8125rem;font-weight:600;color:var(--ink);line-height:1.35}
 /* Admin maintenance toggle: turns the public maintenance banner on/off. */
 .maint-toggle{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:14px;background:#fff}
 .maint-toggle-on{border-color:var(--danger);background:color-mix(in oklch,var(--danger) 7%,#fff)}

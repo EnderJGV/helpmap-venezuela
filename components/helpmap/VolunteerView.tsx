@@ -3,6 +3,7 @@ import { ICON } from "./icons";
 import { VOLUNTEER, VOLUNTEER_ROLES, VOL_PROFILES } from "./constants";
 import type { Lang, Strings } from "./data";
 import { PrivacyNotice } from "./PrivacyNotice";
+import { MIN_PASSWORD, passwordTooShort } from "@/lib/password";
 
 // "Súmate al voluntariado" panel: recruiting info + the self-signup form (→ pending queue,
 // admin approves). Owns its own form/toggle state. Email CTA delegates to the caller.
@@ -36,6 +37,7 @@ export function VolunteerView({
   const [profile, setProfile] = useState("");
   const [sources, setSources] = useState("");
   const [phone, setPhone] = useState("");
+  const [age18, setAge18] = useState(false); // Terms §5: a staff account is 18+
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const [open, setOpen] = useState(autoOpen); // toggles the form open in the panel
@@ -54,8 +56,14 @@ export function VolunteerView({
       showToast(t.volSignupReq);
       return;
     }
-    if (pass.length < 6) {
-      showToast(t.volPassShort);
+    if (passwordTooShort(pass)) {
+      showToast(t.volPassShort.replace("{n}", String(MIN_PASSWORD)));
+      return;
+    }
+    // A volunteer account grants live-publish over other people's records, so it is 18+
+    // (Terms §5). Re-checked server-side — this one is UX only.
+    if (!age18) {
+      showToast(t.volAge18Req);
       return;
     }
     setBusy(true);
@@ -70,6 +78,7 @@ export function VolunteerView({
           perfil: profile || null,
           fuentes: sources.trim() || null,
           telefono: phone.trim() || null,
+          mayor_edad: age18,
           hp,
           elapsed: openedAt.current ? Date.now() - openedAt.current : undefined,
         }),
@@ -83,8 +92,15 @@ export function VolunteerView({
         setProfile("");
         setSources("");
         setPhone("");
+        setAge18(false);
       } else if (j.error === "email_taken") {
         showToast(t.volEmailTaken);
+      } else if (j.error === "age_required") {
+        showToast(t.volAge18Req);
+      } else if (j.error === "pwned_password") {
+        showToast(t.volPassPwned);
+      } else if (j.error === "weak_password") {
+        showToast(t.volPassShort.replace("{n}", String(MIN_PASSWORD)));
       } else {
         showToast(t.saveError);
       }
@@ -211,7 +227,7 @@ export function VolunteerView({
             <div className="fld">
               <span className="flabel">{t.volSignupPass}</span>
               <input className="finput" type="password" autoComplete="new-password" value={pass} onChange={(e) => setPass(e.target.value)} placeholder="••••••" />
-              <span className="fhint">{t.volSignupPassHint}</span>
+              <span className="fhint">{t.volSignupPassHint.replace("{n}", String(MIN_PASSWORD))}</span>
             </div>
             <div className="fld">
               <span className="flabel">{t.f_volProfile}</span>
@@ -232,6 +248,13 @@ export function VolunteerView({
               <span className="flabel">{t.f_volPhone}</span>
               <input className="finput" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+58…" />
             </div>
+            <label className="fcheck">
+              <input type="checkbox" checked={age18} onChange={(e) => setAge18(e.target.checked)} />
+              <span className="fcheck-tx">
+                <span className="fcheck-l">{t.volAge18}</span>
+                <span className="fhint">{t.volAge18Hint}</span>
+              </span>
+            </label>
             <div className="note">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="12" cy="12" r="9" />

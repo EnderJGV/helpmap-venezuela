@@ -1,5 +1,11 @@
 # Contributor Covenant Code of Conduct
 
+> 🇻🇪 Versión en español: [`CODE_OF_CONDUCT.es.md`](./CODE_OF_CONDUCT.es.md). Most of this
+> project's community, volunteers and users are Spanish-speaking; both versions carry equal
+> weight.
+>
+> **To report unacceptable behaviour, write to info@helpmapvzla.net.**
+
 ## Our Pledge
 
 We as members, contributors, and leaders pledge to make participation in our community a

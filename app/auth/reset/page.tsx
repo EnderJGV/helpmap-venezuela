@@ -15,6 +15,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
+import { MIN_PASSWORD, passwordTooShort } from "@/lib/password";
 
 type Phase = "checking" | "ready" | "invalid" | "done";
 
@@ -70,8 +71,8 @@ export default function ResetPasswordPage() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password.length < 8) {
-      setErr("La contraseña debe tener al menos 8 caracteres.");
+    if (passwordTooShort(password)) {
+      setErr(`La contraseña debe tener al menos ${MIN_PASSWORD} caracteres. Una frase corta funciona bien.`);
       return;
     }
     if (password !== confirm) {
